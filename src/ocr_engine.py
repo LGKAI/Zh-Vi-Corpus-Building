@@ -1855,9 +1855,9 @@ class KaggleDualOCREngine:
                     data = payload.get("res", payload) if isinstance(payload, dict) else (
                         res if isinstance(res, dict) else {}
                     )
-                    polys = data.get("dt_polys")
+                    polys = data.get("rec_polys")
                     if polys is None or len(polys) == 0:
-                        polys = data.get("rec_polys")
+                        polys = data.get("dt_polys")
                     if polys is None:
                         polys = []
                     texts = data.get("rec_texts")

@@ -118,6 +118,8 @@ _OCR_Q_MID_SENTENCE_RE = re.compile(
 # Allowed CJK characters and CJK punctuation (including lacunae □ ■ and [MASK] placeholder \ue000)
 _MASK_PLACEHOLDER = "\ue000"
 _MASK_TOKEN_RE = re.compile(r"\[\s*MASK\s*\]", re.IGNORECASE)
+_HAN_LACUNA_RE = re.compile(r"[□■▫▪]|\[\s*(?:[.·]{2,}|…+)\s*\]")
+_OCR_FOOTNOTE_GLYPH_RE = re.compile(r'[?"“”]\s*%')
 _VALID_HAN_CHAR_RE = re.compile(
     r"[\u3007\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff"
     r"\U00020000-\U0002ebef"
@@ -255,6 +257,7 @@ def clean_han_text(text: str) -> str:
         return ""
     out = normalize_unicode_nfc(text)
     out = _MASK_TOKEN_RE.sub(_MASK_PLACEHOLDER, out)
+    out = _HAN_LACUNA_RE.sub(_MASK_PLACEHOLDER, out)
 
     # Remove section labels first so punctuation after labels (like ':') doesn't turn into '：'
     out = _VIET_SECTION_LABEL_RE.sub("", out)
@@ -334,6 +337,7 @@ def clean_viet_text(text: str) -> str:
     out = _SUPERSCRIPTS_RE.sub("", out)
     out = _OCR_NUM_MARKER_RE.sub("", out)
     out = _INLINE_DOT_FOOTNOTE_RE.sub("", out)
+    out = _OCR_FOOTNOTE_GLYPH_RE.sub("", out)
     out = _TRAILING_SUPERSCRIPT_DIGIT_RE.sub(r"\1", out)
     out = _OCR_Q_BEFORE_PUNCT_RE.sub("", out)
     out = _OCR_Q_MID_SENTENCE_RE.sub("", out)

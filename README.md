@@ -9,16 +9,16 @@ Xây dựng kho ngữ liệu song ngữ văn học Hán – Việt (thơ ca & v�
 
 ---
 
-## 1. Kết Quả Hợp Nhất Toàn Nhóm (`main` — Đủ 4 Thành Viên, Vượt Chỉ Tiêu $\ge 8.000$ Cặp)
+## 1. Kết quả bàn giao
 
-Toàn bộ **1.584 trang hợp lệ** từ 3 bộ PDF scan gốc (`1.996` trang PDF) đã được 4 thành viên OCR GPU (`PaddleOCR chinese_cht` + `VietOCR vgg_transformer`), gộp chung vào `CV04_VPO_01..03/` và dóng hàng 4 cột (`Hán` – `Dịch âm` – `Dịch nghĩa` – `Dịch thơ`):
+Ba bộ PDF scan có 1.584 trang OCR. Bản nộp giữ bốn cột **Hán – Dịch âm – Dịch nghĩa – Dịch thơ** và ghi hai cách đếm.
 
-| Thư mục / Tác phẩm | Trang OCR GPU | Trang dóng hàng | Cặp hợp lệ | Dòng tiêu đề | Dòng có `Dịch thơ` | Lỗi QA *(ngưỡng $\le 30\%$)* | `MISSING` / `FORMAT_ERROR` | `TSV == XLSX` |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| [`CV04_VPO_01`](CV04_VPO_01/README.md) — *Hán Văn Tinh Túy* | `375` (`PDF 7..381`) | `375` | `1.259` | `25` | `1.179` | `3.18%` (`40`) | `0` / `0` | 100% |
-| [`CV04_VPO_02`](CV04_VPO_02/README.md) — *Thể loại từ VN trung đại* | `414` (`PDF 134..547`) | `408` *(trừ `378..380`, `545..547`)* | `2.170` | `175` | `1.326` | `4.47%` (`97`) | `0` / `0` | 100% |
-| [`CV04_VPO_03`](CV04_VPO_03/README.md) — *Thơ văn Lý – Trần Tập II* | `795` (`PDF 17..861`) | `774` *(trừ trang Nôm & chú thích Nôm)* | `4.929` | `281` | `1.484` | `7.67%` (`378`) | `0` / `0` | 100% |
-| **Tổng toàn nhóm `CV04`** | **`1.584`** | **`1.557`** | **`8.358`** *(8.320 có nghĩa/thơ)* | **`481`** | **`3.989`** | **`6.16%` (`515/8.358`)** | **`0` / `0`** | **100%** |
+| Tác phẩm | Trang OCR | Trang đầu vào dóng hàng | Dòng gồm tiêu đề | Tiêu đề | Dòng nội dung | Cờ QA ở thân bài |
+| :-- | --: | --: | --: | --: | --: | --: |
+| [CV04_VPO_01](CV04_VPO_01/README.md) | 375 | 375 | 1.259 | 25 | 1.234 | 39/1.234 |
+| [CV04_VPO_02](CV04_VPO_02/README.md) | 414 | 408 | 2.170 | 175 | 1.995 | 66/1.995 |
+| [CV04_VPO_03](CV04_VPO_03/README.md) | 795 | 772 | 5.008 | 281 | 4.727 | 345/4.727 |
+| **Tổng** | **1.584** | **1.555** | **8.437** | **481** | **7.956** | **450/7.956 (5.66%)** |
 
 > **Phân công đóng góp**: Khoa `398` trang (`origin/khoa`), Hiếu `397` trang (`origin/hieu`), Khánh `396` trang (`khanh`), Kin `393` trang (`kin`). Chi tiết tại [`docs/3_PHAN_CONG_4_NGUOI.md`](docs/3_PHAN_CONG_4_NGUOI.md).
 
@@ -44,7 +44,7 @@ Toàn bộ **1.584 trang hợp lệ** từ 3 bộ PDF scan gốc (`1.996` trang 
 ├── web_app/app.py                    # Streamlit CAT Workbench (xem tiến độ, sửa/ghép/xóa, đối soát ảnh)
 ├── docs/                             # 1_KIEM_KE_NGUON.md, 2_THONG_KE_BO_SUNG.md, 3_PHAN_CONG_4_NGUOI.md,
 │                                     # Hướng dẫn dóng hàng Hán-Việt.pdf, Hướng dẫn dóng hàng dịch âm.docx, reference/
-└── tests/test_suite.py               # 8 unit & integration tests
+└── tests/test_suite.py               # 9 unit & integration tests
 ```
 
 ---
@@ -55,8 +55,8 @@ Toàn bộ **1.584 trang hợp lệ** từ 3 bộ PDF scan gốc (`1.996` trang 
 - **Đồng bộ tệp bàn giao**: `.tsv` (UTF-8, không header, phân tách `\t`) khớp 100% với sheet `DONG_HANG` (hàng 1 là tiêu đề 4 cột) của `.xlsx` kèm sheet `THONG_KE`. `03_text_sach/{han,viet}.txt` chuẩn `UTF-8 NFC`, đồng bộ 1-1 theo dòng với `.tsv` (khi chạy `align`).
 - **5 tiêu chí phương pháp đề xuất**:
   1. *Lý do chọn*: `PyMuPDF` (300 DPI đa nền tảng), `PaddleOCR chinese_cht` + `VietOCR vgg_transformer`, khử nhầm nét Hán bằng `Phiên âm` (`M.E.D. Levenshtein` $S_1 \cap S_2$, `105` cụm nhầm nét, `764` mục từ điển Hán–Việt lõi), tách mệnh đề song hành văn xuôi/biền ngẫu và DP Gale-Church + neo từ vựng/số đếm.
-  2. *Đầu vào / Đầu ra*: 3 PDF scan (`raw_data/`) + bản dịch trang 25 `VPO_03` $\rightarrow$ 3 thư mục `CV04_VPO_01..03/` (`01_nguon`, `02_ocr_tho`, `03_text_sach`, `04_dong_hang` với **`8.358` cặp hợp lệ**, trong đó **`8.320` cặp** có đầy đủ `Dịch nghĩa` hoặc `Dịch thơ`).
-  3. *Kiểm chứng*: `validate_pairs` (6 loại cờ lỗi, tỷ lệ lỗi tổng **`6.16% <= 30%`**), kiểm tra `TSV == XLSX`, độ phủ Hán tự (`word_aligner.py`), `tests/test_suite.py` (`8/8` pass) và hậu kiểm trực quan trên `web_app/app.py`.
+  2. *Đầu vào / Đầu ra*: 3 PDF scan và bản dịch bổ sung VPO_03. Mỗi cuốn có ảnh, OCR thô, văn bản sạch, bảng dóng hàng và báo cáo QA.
+  3. *Kiểm chứng*: So khớp TSV, XLSX và hai tệp văn bản sạch. Các cờ tự động về độ dài, số đếm và cấu trúc giúp chọn dòng đối soát scan.
   4. *Rủi ro & dự phòng*: Cắt header 7%, lọc đường kẻ chú thích (`VPO_02`), bù trang trắng `PDF 25` (`VPO_03`), hỗ trợ bảo toàn `[MASK]`/`□` và chỉnh sửa tay qua CAT Workbench.
   5. *Tái lập*: Cấu hình tập trung ở `config/`, xuất `.xlsx` thuần thư viện chuẩn Python (zero-dependency), chạy lại qua `main.py`.
 
@@ -68,7 +68,7 @@ Toàn bộ **1.584 trang hợp lệ** từ 3 bộ PDF scan gốc (`1.996` trang 
 python main.py extract --member khanh --dpi 300   # Trích xuất ảnh 300 DPI theo thành viên (khoa/hieu/khanh/kin)
 python main.py align --book ALL                   # Dóng hàng 4 cột từ toàn bộ JSON trong 02_ocr_tho/
 python main.py validate                           # Kiểm định QA & đối chiếu TSV == XLSX trên CV04_VPO_01..03
-python -m unittest discover -s tests -v           # Chạy 8 bài test tự động (cô lập trong thư mục tạm)
+python -m unittest discover -s tests -v           # Chạy 9 bài test tự động (cô lập trong thư mục tạm)
 python main.py web                                # Mở giao diện Streamlit CAT Workbench
 ```
 
@@ -104,12 +104,12 @@ CV04_VPO_0x/
 - **Tiêu đề bài**: Mỗi bài có 1 dòng tiêu đề riêng ngay trước nội dung, các thành phần đặt đúng cột.
 - **`.tsv`**: UTF-8, mỗi cặp 1 dòng, phân tách đúng 1 ký tự TAB, không dòng tiêu đề cột.
 - **`.xlsx`**: Sheet `DONG_HANG` (hàng 1 là tên 4 cột), nội dung khớp 100% với `.tsv`; không gộp ô, không dòng trống, không cột STT.
-- **Chữ mờ/khuyết**: Đánh dấu `[MASK]`, không tự đoán chữ.
+- **Chữ mờ/khuyết**: Đánh dấu [MASK] theo ảnh nguồn. Các chỗ hiệu đính đã so ảnh được ghi theo trang trong config/book_manifest.json.
 
 ### 5.4. Chỉ tiêu & quy tắc đóng gói
 
-- **Số lượng**: $\ge 8.000$ cặp hợp lệ toàn nhóm (tài liệu cần OCR) — hiện đạt **`8.358`** (**`8.320`** cặp có `Dịch nghĩa`/`Dịch thơ`).
-- **Chất lượng**: Tỷ lệ lỗi QA $\le 30\%$ — hiện đạt **`6.16%`**.
+- **Số lượng**: Mục tiêu 8.000 cặp toàn nhóm và 2.000 cặp mỗi người. Bản nộp có **8.437 dòng gồm tiêu đề** và **7.956 dòng nội dung**. Bảng phân công ghi số trang, chưa ghi số cặp theo người.
+- **Chất lượng**: Ngưỡng lỗi theo hướng dẫn là 30% trên mẫu đối soát. Cờ QA tự động và số dòng tiêu đề được báo trong sheet THONG_KE và qa_report.json.
 - **Không chứa**: mật khẩu, token/API key (`kaggle.json`, `.env`), thư mục tạm (`.venv/`, `staging/`, `__pycache__/`).
 - **Không đặt tên** kiểu `final`, `final2`, `final_new`.
 - **Hạn nộp**: `30/11`.

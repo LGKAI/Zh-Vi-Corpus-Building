@@ -9,8 +9,8 @@
 - **`03_text_sach/`**: `han.txt`, `viet.txt` (`UTF-8 NFC`), khử nhầm nét Hán theo `Phiên âm` (`src/ocr_disambiguator.py`), phóng chiếu dấu câu (`src/phonetic_verifier.py`), xuất đồng bộ từng dòng với file `.tsv`.
 - **`04_dong_hang/`**: Dóng hàng 4 cột (`Hán - Dịch âm - Dịch nghĩa - Dịch thơ`) kèm dòng tiêu đề mỗi bài (`src/aligner.py`, `src/corpus_pipeline.py`); các bài không có dịch nghĩa (như *Thạch Hào lại*, *Thu dạ hoài ngâm*) để trống cột `Dịch nghĩa`.
 
-## 2. Thống Kê QA (Toàn Bộ 375 Trang)
-- **Tổng dòng dóng hàng**: `1.259` (`25` dòng tiêu đề, `1.179` dòng có `Dịch thơ`, `1.251` dòng có `Dịch nghĩa`/`Dịch thơ`)
-- **Số cặp hợp lệ**: `1.259` (`MISSING = 0`, `FORMAT_ERROR = 0`, `LEFTOVER_MARKER = 0`)
-- **Cảnh báo QA**: `40` (`OMISSION: 35`, `ADDITION: 5`, `NUMBER_MISMATCH: 0`) $\rightarrow$ **Tỷ lệ lỗi: `3.18%`** (đạt $\le 30\%$)
-- **Độ phủ Hán tự**: `59.23%` | **Điểm tin cậy**: `0.57 / 1.00` (`0.5737`) | **`TSV == XLSX`**: Khớp 100%
+## 2. Thống kê dữ liệu bàn giao
+
+- **1.259 dòng gồm tiêu đề**, trong đó có **25 tiêu đề** và **1.234 dòng nội dung**.
+- QA tự động gắn cờ **39/1.234** dòng nội dung (**3.16%**). Các cờ độ dài và số đếm dùng để chọn mẫu rà soát.
+- TSV, XLSX và hai tệp văn bản sạch khớp theo dòng.

@@ -21,7 +21,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-from src.exporter_and_qa import read_tsv, validate_pairs
+from src.exporter_and_qa import read_tsv, read_xlsx_zero_dep, validate_pairs
 from src.word_aligner import align_words_in_pair, batch_evaluate_word_coverage
 from src.workbench_editor import (
     delete_row,
@@ -79,11 +79,15 @@ def run_headless_check() -> Dict[str, Any]:
         rows = load_book_rows(key)
         report = validate_pairs(rows)
         coverage = batch_evaluate_word_coverage(rows)
+        identical = bool(rows) and meta["xlsx"].is_file() and rows == read_xlsx_zero_dep(
+            str(meta["xlsx"]), sheet_name="DONG_HANG"
+        )
         results[key] = {
             "folder": meta["folder"].name,
             "title": meta["title"],
             "row_count": len(rows),
-            "is_valid": report["is_valid"],
+            "is_valid": bool(identical and report["is_valid"] and all(len(row) == 4 for row in rows)),
+            "tsv_xlsx_identical": identical,
             "error_rate": report["error_rate"],
             "avg_confidence": coverage["avg_confidence"],
             "avg_han_coverage_pct": coverage["avg_han_coverage_pct"],

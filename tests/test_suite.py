@@ -38,7 +38,7 @@ from src.ocr_disambiguator import (
     correct_han_line_with_phien_am,
     levenshtein_align_han_phien_am,
 )
-from src.ocr_engine import build_mock_ocr_for_page, group_layout_blocks
+from src.ocr_engine import KaggleDualOCREngine, build_mock_ocr_for_page, group_layout_blocks
 from src.pdf_extractor import load_member_splits, parse_page_spec, render_pdf_pages_to_png
 from src.phonetic_verifier import (
     count_han_chars,
@@ -46,7 +46,7 @@ from src.phonetic_verifier import (
     verify_han_phien_am_pair,
 )
 from src.pipeline_runner import run_pipeline
-from src.text_cleaner import clean_han_text
+from src.text_cleaner import clean_han_text, clean_viet_text
 from src.work_segmenter import segment_book_works
 
 
@@ -74,6 +74,26 @@ class TestCV04PipelineSuite(unittest.TestCase):
             "Bá Kiều vịnh thi, sơn minh thủy tú.",
         )
         self.assertEqual(projected, "霸橋[MASK]詩，山明[MASK]秀。")
+        self.assertEqual(clean_han_text("霸橋□詩，山明[…]秀。"), cleaned)
+        self.assertEqual(clean_viet_text("nhữ?%, hữu như"), "nhữ, hữu như")
+
+    def test_paddle_words_use_recognition_boxes_after_filtering(self) -> None:
+        discarded_box = [[0, 0], [5, 0], [5, 5], [0, 5]]
+        recognized_box = [[10, 20], [15, 20], [15, 25], [10, 25]]
+
+        class PaddleResult:
+            def predict(self, _image):
+                return [{
+                    "dt_polys": [discarded_box, recognized_box],
+                    "rec_polys": [recognized_box],
+                    "rec_texts": ["風"],
+                    "rec_scores": [0.9],
+                }]
+
+        self.assertEqual(
+            KaggleDualOCREngine._run_paddle_ocr(PaddleResult(), None),
+            [(recognized_box, "風", 0.9)],
+        )
 
     def test_qa_validator_accepts_mask_and_4_columns(self) -> None:
         rows = [

@@ -63,7 +63,14 @@
         }
       ],
       "pilot_pages": [7, 8, 9, 10, 11, 12, 13, 50, 312, 326, 367, 368, 369],
-      "pilot_book_pages": [1, 2, 3, 4, 5, 6, 7, 44, 306, 320, 361, 362, 363]
+      "pilot_book_pages": [1, 2, 3, 4, 5, 6, 7, 44, 306, 320, 361, 362, 363],
+      "reviewed_pages": {
+        "208": {
+          "viet_ocr_edits": {
+            "c người nghi đã ăn hôi-lộ nhiều": "e người nghi đã ăn hối-lộ nhiều"
+          }
+        }
+      }
     },
     "VPO_02": {
       "book_id": "VPO_02",
@@ -216,12 +223,89 @@
       ],
       "excluded_pdf_pages_in_valid_range": [
         25,
+        323, 324,
         493, 494, 495, 496, 497, 498, 499, 500, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 512, 513, 514, 515, 516, 517, 518,
         519, 520, 521, 522, 523, 524, 525, 526, 527, 528, 529, 530, 531, 532, 533, 534, 535,
         688, 689, 690, 691, 692, 693, 694, 695, 696, 697, 698, 699, 700, 701, 702, 703, 704, 705, 706, 707, 708, 709, 710, 711, 712, 713, 714
       ],
       "supplemental_files": {
         "work_03_dich_nghia": "CV04_VPO_03/01_nguon/bai_03_thien_tong_chi_nam_tu_dich_nghia.txt"
+      },
+      "reviewed_pages": {
+        "19": {
+          "alignment": {
+            "ocr_title": "寄清風庵僧德山",
+            "title": ["寄清風庵僧德山", "KÝ THANH-PHONG AM TĂNG ĐỨC SƠN", "GỬI NHÀ SƯ ĐỨC SƠN Ở AM THANH-PHONG", ""],
+            "body": [
+              ["風打松關月照庭", "Phong đả tùng quan nguyệt chiếu đình.", "Gió đập cổng thông, trăng sáng trước sân,", "Gió đập cửa thông, trăng lấp loáng,"],
+              ["心期風景共淒清", "Tâm kỳ phong cảnh cộng thê thanh.", "Lòng hẹn với phong cảnh cùng trong sạch lặng lẽ.", "Lòng đây, cảnh đấy cùng thanh sảng."],
+              ["箇中滋味無人識", "Cá trung tư vị vô nhân thức.", "Bao nhiêu thú vị trong đó không ai hay,", "Bao nhiêu thú vị chẳng ai hay,"],
+              ["付與山僧樂到明", "Phó dữ sơn tăng lạc đáo minh.", "Mặc cho nhà sư trong núi vui đến sáng.", "Mặc kệ cho sư vui đến sáng."]
+            ]
+          }
+        },
+        "325": {
+          "work_start": {
+            "line_id": "0325_han_163",
+            "work_id": 112,
+            "han_title": "頌古",
+            "pa_title": "TỤNG CỔ",
+            "dn_title": "TỤNG CỔ",
+            "section_starts": [
+              [[325, 1640], [332, 180], [338, 295]],
+              [[326, 815], [332, 1300], [338, 1670]],
+              [[327, 25], [333, 590], [339, 1215]],
+              [[327, 1110], [333, 1630], [340, 650]],
+              [[328, 215], [334, 785], [340, 1780]],
+              [[328, 975], [334, 1625], [341, 855]],
+              [[328, 1635], [335, 455], [341, 1710]],
+              [[329, 360], [335, 1180], [342, 735]],
+              [[329, 1135], [336, 88], [342, 1700]],
+              [[329, 1715], [336, 695], [343, 660]],
+              [[330, 610], [336, 1400], [343, 1540]],
+              [[330, 1310], [337, 85], [344, 725]],
+              [[331, 935], [337, 1245], [345, 80]]
+            ],
+            "reviewed_opening": [
+              ["舉：涅槃經云：", "Cử: Niết bàn kinh vân:", "Nêu: Kinh Niết-bàn nói:", ""],
+              ["諸行無常，", "Chư hành vô thường,", "Muôn vật vô thường,", ""],
+              ["是生滅法。", "Thị sinh diệt pháp.", "Ấy sinh diệt pháp.", ""],
+              ["師云：誰生滅？", "Sư vân: Thủy sinh diệt?", "Sư hỏi: Ai sinh diệt?", ""],
+              ["頌曰：諸行無常，", "Tụng viết: Chư hành vô thường,", "Tụng rằng: Muôn vật vô thường,", ""],
+              ["是生滅法。", "Thị sinh diệt pháp.", "Ấy sinh diệt pháp.", ""],
+              ["三界雨濛濛，", "Tam giới vũ mông mông,", "Ba cõi mưa sa,", ""],
+              ["十方風颯颯。", "Thập phương phong táp táp.", "Mười phương gió táp.", ""],
+              ["凡聖不同居，", "Phàm thánh bất đồng cư,", "Phàm thánh chẳng chung nơi,", ""],
+              ["龍蛇非混雜。", "Long xà phi hỗn tạp.", "Rắn rồng không hỗn tạp.", ""],
+              ["諸行無常一切空，", "Chư hành vô thường nhất thiết không,", "Muôn vật vô thường thảy thảy không,", ""],
+              ["生滅之心誰問答？", "Sinh diệt chi tâm thùy vấn đáp?", "Sinh diệt tâm kia ai hỏi đáp?", ""],
+              ["若逢凍膿老瞿曇，", "Nhược phùng đống nùng lão Cồ-đàm,", "Ví gặp Cồ-đàm quen cóng lạnh,", ""],
+              ["未免攔胸踏。", "Vị miễn lan hung đạp.", "Tránh sao khỏi ngang hông một đạp,", ""],
+              ["咄！不見陽和色，能看桃李開。", "Đốt! Bất kiến dương hòa sắc, năng khan đào lý khai.", "Ối! Chưa thấy mùa xuân ấm áp, nào hay đào lý đơm bông?", ""]
+            ]
+          },
+          "viet_ocr_edits": {
+            "Bộ Z.": null,
+            "% 11, - 4": null
+          }
+        },
+        "629": {
+          "viet_ocr_edits": {
+            "Nước Việt. Ở 0 0 0 0 0 m 0": "Nước Việt. [MASK][MASK][MASK][MASK][MASK][MASK][MASK]",
+            "NGUYỄN CÀM THÚY - HOA BẰNG": null
+          }
+        },
+        "861": {
+          "alignment": {
+            "ocr_title": "附錄",
+            "title": ["扇銘", "PHIẾN MINH", "BÀI MINH ĐỀ QUẠT", ""],
+            "body": [
+              ["流金爍石。天地為爐。尔於斯時兮。伊周巨儒。", "Lưu kim thước thạch, thiên địa vi lô, nhĩ ư tư thời hề, Y Chu cự nho.", "Chảy vàng tan đá, trời đất như lò, ngươi trong lúc ấy, ngang hàng Y Chu.", ""],
+              ["北風其涼。雨雪載途。尔於斯時兮。夷齊餓殍。", "Bắc phong kỳ lương, vũ tuyết tải đồ, nhĩ ư tư thời hề, Di Tề ngã phu.", "Gió bấc lạnh lùng, mưa tuyết mịt mù, ngươi trong lúc ấy, Di Tề đói xo.", ""],
+              ["噫。用之則行。舍之則藏。唯我與爾有如是夫。", "Y! Dụng chi tắc hành, xả chi tắc tàng, duy ngã dữ nhĩ, hữu như thị phù!", "Ôi! Dùng thì làm việc, bỏ thì nằm co, chỉ ta với ngươi là như thế rư.", ""]
+            ]
+          }
+        }
       },
       "pilot_pages": [19, 20, 22, 23, 24, 26, 38, 40, 42],
       "pilot_book_pages": [21, 22, 24, 25, 26, 28, 40, 42, 44]

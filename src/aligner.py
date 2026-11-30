@@ -291,6 +291,8 @@ def align_interlinear_blocks(blocks: list[dict[str, Any]]) -> list[tuple[str, st
 
 def align_interlinear_4col_blocks(
     blocks: list[dict[str, Any]],
+    *,
+    title_indices: list[int] | None = None,
 ) -> list[tuple[str, str, str, str]]:
     """Align 4-column blocks `(Hán, Dịch âm, Dịch nghĩa, Dịch thơ)` for Hán Văn Tinh Túy.
 
@@ -353,6 +355,8 @@ def align_interlinear_4col_blocks(
         )
 
         if cleaned_han and (cleaned_dich_am or cleaned_dich_nghia or cleaned_dich_tho):
+            if blk_is_title and title_indices is not None:
+                title_indices.append(len(aligned_rows))
             aligned_rows.append(
                 (
                     cleaned_han,

@@ -157,11 +157,33 @@ def _load_book_ocr_pages(
 
         preprocess = han_payload.get("preprocess", {})
         page_w = int(preprocess.get("effective_width") or preprocess.get("original_width") or 2000)
+        reviewed_page = book_cfg.get("reviewed_pages", {}).get(str(page_num), {})
+        han_items = han_payload.get("items", [])
+        viet_items = viet_payload.get("items", [])
+        work_start = reviewed_page.get("work_start")
+        if work_start:
+            anchor = next((item for item in han_items if item.get("line_id") == work_start["line_id"]), None)
+            if anchor:
+                anchor_y = _extract_box_y_center(anchor)
+                han_items = [
+                    {**item, "text": work_start["han_title"], "reviewed_work_start": work_start}
+                    if item is anchor else item
+                    for item in han_items
+                    if _extract_box_y_center(item) >= anchor_y
+                ]
+                viet_items = [item for item in viet_items if _extract_box_y_center(item) > anchor_y]
+        viet_edits = reviewed_page.get("viet_ocr_edits", {})
+        if viet_edits:
+            viet_items = [
+                {**item, "text": viet_edits.get(item["text"], item["text"])}
+                for item in viet_items
+                if viet_edits.get(item["text"], item["text"]) is not None
+            ]
 
         layout_btype = {"VPO_01": "HVTT", "VPO_02": "TLTVN", "VPO_03": "TVLT2"}.get(book_key, book_key)
         layout = group_layout_blocks(
-            han_items=han_payload.get("items", []),
-            viet_items=viet_payload.get("items", []),
+            han_items=han_items,
+            viet_items=viet_items,
             book_type=layout_btype,
             page_num=page_num,
             page_width=page_w,
@@ -172,9 +194,10 @@ def _load_book_ocr_pages(
             "page_id": han_file.stem,
             "page_num": page_num,
             "layout": layout,
-            "han_items": han_payload.get("items", []),
-            "viet_items": viet_payload.get("items", []),
+            "han_items": han_items,
+            "viet_items": viet_items,
             "preprocess": preprocess,
+            "reviewed_alignment": reviewed_page.get("alignment"),
         })
 
     pages.sort(key=lambda item: item["page_num"])
@@ -226,7 +249,7 @@ def _extract_box_y_center(item: Dict[str, Any]) -> float:
 
 def _align_hvtt_from_ocr(
     pages: List[Dict[str, Any]],
-    stats_out: Optional[Dict[str, int]] = None,
+    stats_out: Optional[Dict[str, Any]] = None,
 ) -> Tuple[List[Tuple[str, ...]], List[Dict[str, Any]]]:
     """Align HVTT 4-column records (`Hán`, `Dịch âm`, `Dịch nghĩa`, `Dịch thơ`) from OCR pages."""
     ordered_pages = sorted(pages, key=lambda p: int(p["page_num"]))
@@ -270,7 +293,6 @@ def _align_hvtt_from_ocr(
 
     projected_blocks: List[Dict[str, Any]] = []
     phonetic_checks: List[Dict[str, Any]] = []
-    title_row_count = 0
 
     for p in ordered_pages:
         pnum = int(p["page_num"])
@@ -291,7 +313,6 @@ def _align_hvtt_from_ocr(
                     "dich_tho": "",
                     "is_title": True,
                 })
-                title_row_count += 1
             continue
 
         if pnum % 2 != 0 or pnum not in even_pages_with_han:
@@ -386,9 +407,10 @@ def _align_hvtt_from_ocr(
             row_dict["dich_tho"] = dt_val
             projected_blocks.append(row_dict)
 
-    pairs = align_interlinear_4col_blocks(projected_blocks)
+    title_indices: List[int] = []
+    pairs = align_interlinear_4col_blocks(projected_blocks, title_indices=title_indices)
     if stats_out is not None:
-        stats_out["title_rows"] = title_row_count
+        stats_out["title_indices"] = title_indices
     return pairs, phonetic_checks
 
 
@@ -1209,7 +1231,7 @@ def _align_sequential_book_from_ocr(
     book_key: str,
     pages: List[Dict[str, Any]],
     workspace_root: Path,
-    stats_out: Optional[Dict[str, int]] = None,
+    stats_out: Optional[Dict[str, Any]] = None,
 ) -> Tuple[List[Tuple[str, ...]], List[Dict[str, Any]]]:
     """Align TVLT2 / TLTVN works into 4-column rows with dedicated work/sub-poem title rows."""
     seg_key = {"VPO_01": "HVTT", "VPO_02": "TLTVN", "VPO_03": "TVLT2"}.get(book_key, book_key)
@@ -1217,9 +1239,17 @@ def _align_sequential_book_from_ocr(
     pages_by_num = {int(p["page_num"]): p for p in pages}
     all_pairs: List[Tuple[str, ...]] = []
     phonetic_checks: List[Dict[str, Any]] = []
-    title_rows_count = 0
+    title_indices: List[int] = []
 
     for work in works:
+        if len(work.source_pages) == 1:
+            reviewed_alignment = pages_by_num[work.source_pages[0]].get("reviewed_alignment")
+            if reviewed_alignment and work.han_title == reviewed_alignment["ocr_title"]:
+                title_indices.append(len(all_pairs))
+                all_pairs.append(tuple(reviewed_alignment["title"]))
+                all_pairs.extend(tuple(row) for row in reviewed_alignment["body"])
+                continue
+
         # Skip incomplete trailing fragment (e.g. TLTVN W36 at member split p.237 with zero Viet text)
         if not work.pa_lines and not work.dn_lines and not work.dt_lines and not work.sub_poems:
             continue
@@ -1261,12 +1291,19 @@ def _align_sequential_book_from_ocr(
                     pa_lines = pa_lines[1:]
 
             if han_title and (pa_title or dn_title):
+                title_indices.append(len(all_pairs))
                 all_pairs.append((han_title, pa_title, dn_title, ""))
-                title_rows_count += 1
 
             # Work #21: Niêm tụng kệ (43 tiết)
             if work.sub_poems:
-                repaired_subs = _repair_w21_subpoems(list(work.sub_poems))
+                reviewed_opening = work.metadata.get("reviewed_opening")
+                if reviewed_opening:
+                    all_pairs.extend(tuple(row) for row in reviewed_opening)
+                    repaired_subs = work.sub_poems[1:]
+                elif work.metadata.get("section_starts"):
+                    repaired_subs = work.sub_poems
+                else:
+                    repaired_subs = _repair_w21_subpoems(work.sub_poems)
                 for sp in repaired_subs:
                     if not sp.han_lines or (not sp.pa_lines and not sp.dn_lines):
                         continue
@@ -1306,8 +1343,8 @@ def _align_sequential_book_from_ocr(
 
             han_title = clean_han_text(han_title_raw)
             if han_title and (pa_title or dn_title):
+                title_indices.append(len(all_pairs))
                 all_pairs.append((han_title, pa_title, dn_title, ""))
-                title_rows_count += 1
 
             sub_viet_titles = _extract_tltvn_sub_titles(work, pages_by_num)
             for sp in work.sub_poems:
@@ -1332,8 +1369,8 @@ def _align_sequential_book_from_ocr(
                         sp_pa = sp_pa[1:]
 
                 if sub_h_title and (sub_pa_title or sub_dn_title):
+                    title_indices.append(len(all_pairs))
                     all_pairs.append((sub_h_title, sub_pa_title, sub_dn_title, ""))
-                    title_rows_count += 1
 
                 all_pairs.extend(_align_verse_unit(sp_h, sp_pa, sp_dn, sp_dt, phonetic_checks))
             continue
@@ -1361,8 +1398,8 @@ def _align_sequential_book_from_ocr(
 
         han_title = clean_han_text(han_title_raw)
         if han_title and any(re.search(r"[A-Za-zÀ-ỹà-ỹ]", t) for t in (pa_title, dn_title)):
+            title_indices.append(len(all_pairs))
             all_pairs.append((han_title, pa_title, dn_title, ""))
-            title_rows_count += 1
 
         # Detect prose-heavy TLTVN intro (e.g. W35 Quan lan thập cảnh từ tính dẫn)
         is_prose_intro = (
@@ -1397,7 +1434,7 @@ def _align_sequential_book_from_ocr(
                 all_pairs.extend(_align_verse_unit(h_p, pa_p, dn_p, dt_p, phonetic_checks))
 
     if stats_out is not None:
-        stats_out["title_rows"] = title_rows_count
+        stats_out["title_indices"] = title_indices
     return all_pairs, phonetic_checks
 
 
@@ -1407,7 +1444,7 @@ def _write_book_deliverables(
     pairs: List[Tuple[str, ...]],
     phonetic_checks: List[Dict[str, Any]],
     workspace_root: Path,
-    title_rows: int = 0,
+    title_indices: Sequence[int] = (),
 ) -> Dict[str, Any]:
     """Write `03_text_sach` and `04_dong_hang` files and verify TSV == XLSX."""
     code = book_cfg.get("work_code") or book_cfg.get("code") or BOOK_DELIVERABLE_DIRS[book_key]
@@ -1440,6 +1477,20 @@ def _write_book_deliverables(
     viet_txt.write_text(("\n".join(viet_lines) + "\n") if viet_lines else "", encoding="utf-8")
 
     qa_report = validate_pairs(pairs)
+    title_index_set = set(title_indices)
+    body_rows = [row for index, row in enumerate(pairs) if index not in title_index_set]
+    body_issues = [issue for issue in qa_report["issues"] if issue["row_index"] not in title_index_set]
+    flagged_body_rows = len({issue["row_index"] for issue in body_issues})
+    structure_errors = len({issue["row_index"] for issue in body_issues if issue["severity"] == "error"})
+    section_stats = {
+        "title_tsv_lines": [index + 1 for index in title_indices],
+        "body_rows": len(body_rows),
+        "body_rows_without_structural_errors": len(body_rows) - structure_errors,
+        "body_rows_with_translation": sum(bool(row[2].strip() or row[3].strip()) for row in body_rows),
+        "body_rows_flagged_by_qa": flagged_body_rows,
+        "body_qa_flag_rate": round(flagged_body_rows / len(body_rows), 6) if body_rows else 0.0,
+    }
+    qa_report["section_stats"] = section_stats
     word_cov = batch_evaluate_word_coverage(pairs) if pairs else {}
 
     tsv_path = align_dir / f"{code}_parallel.tsv"
@@ -1455,14 +1506,14 @@ def _write_book_deliverables(
         headers=explicit_headers,
         stats={
             "Mã tài liệu": code,
-            "Tổng số cặp câu": qa_report["total_pairs"],
-            "Số dòng tiêu đề": title_rows,
+            "Tổng số dòng dóng hàng": len(pairs),
+            "Số dòng tiêu đề": len(title_indices),
+            "Số dòng nội dung": len(body_rows),
+            "Dòng nội dung có dịch nghĩa hoặc dịch thơ": section_stats["body_rows_with_translation"],
+            "Dòng nội dung không lỗi cấu trúc": section_stats["body_rows_without_structural_errors"],
             "Số dòng có Dịch thơ": sum(1 for r in pairs if len(r) >= 4 and r[3].strip()),
-            "Số cặp hợp lệ": qa_report["valid_pairs"],
-            "Số cặp lỗi": qa_report["error_pairs"],
-            "Tỷ lệ lỗi": qa_report["error_rate"],
-            "Đạt ngưỡng <= 20%": qa_report["passes_target_20pct"],
-            "Đạt ngưỡng nghiệm thu <= 30%": qa_report["passes_threshold_30pct"],
+            "Dòng nội dung có cờ QA tự động": flagged_body_rows,
+            "Tỷ lệ dòng nội dung có cờ QA tự động": section_stats["body_qa_flag_rate"],
         },
     )
     qa_json_path.write_text(json.dumps(qa_report, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -1479,7 +1530,9 @@ def _write_book_deliverables(
         "book_id": book_key,
         "code": code,
         "pair_count": len(pairs),
-        "title_rows": title_rows,
+        "title_rows": len(title_indices),
+        "body_rows": len(body_rows),
+        "body_rows_without_structural_errors": section_stats["body_rows_without_structural_errors"],
         "dich_tho_populated": dich_tho_populated,
         "missing_count": qa_report["missing_count"],
         "error_rate": qa_report["error_rate"],
@@ -1557,7 +1610,7 @@ def run_corpus_from_ocr(
         )
         pages = _deduplicate_mock_repeats(pages, is_mock_run=is_mock_run)
 
-        align_stats: Dict[str, int] = {}
+        align_stats: Dict[str, Any] = {}
         if book_key in ("HVTT", "VPO_01"):
             pairs, phonetic_checks = _align_hvtt_from_ocr(pages, stats_out=align_stats)
         else:
@@ -1574,11 +1627,12 @@ def run_corpus_from_ocr(
             pairs=pairs,
             phonetic_checks=phonetic_checks,
             workspace_root=workspace_root,
-            title_rows=align_stats.get("title_rows", 0),
+            title_indices=align_stats.get("title_indices", ()),
         )
         book_summary["ocr_pages_loaded"] = len(pages)
         book_summary["ocr_mode"] = "mock" if is_mock_run else "kaggle_gpu"
         summary["books"][book_key] = book_summary
 
     summary["total_pairs"] = sum(b["pair_count"] for b in summary["books"].values())
+    summary["total_body_rows"] = sum(b["body_rows"] for b in summary["books"].values())
     return summary

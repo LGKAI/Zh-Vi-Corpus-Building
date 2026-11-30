@@ -677,5 +677,39 @@
       "han": "秋吟秋飲情中者誰？",
       "viet": "ai chung tình với ta?"
     }
-  ]
+  ],
+  "section_stats": {
+    "title_tsv_lines": [
+      1,
+      33,
+      72,
+      109,
+      149,
+      185,
+      197,
+      236,
+      244,
+      263,
+      288,
+      376,
+      435,
+      518,
+      539,
+      594,
+      667,
+      713,
+      886,
+      917,
+      961,
+      982,
+      997,
+      1048,
+      1189
+    ],
+    "body_rows": 1234,
+    "body_rows_without_structural_errors": 1234,
+    "body_rows_with_translation": 1226,
+    "body_rows_flagged_by_qa": 39,
+    "body_qa_flag_rate": 0.031605
+  }
 }

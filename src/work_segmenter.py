@@ -9,6 +9,7 @@ while keeping synthetic/unit-test inputs and full Kaggle GPU scans seamlessly su
 from __future__ import annotations
 
 import re
+from bisect import bisect_right
 import statistics
 import unicodedata
 from dataclasses import dataclass, field
@@ -503,6 +504,23 @@ def _subsegment_work21(work: WorkRecord) -> None:
     ]
 
 
+def _subsegment_reviewed_work(work: WorkRecord, starts: Sequence[Sequence[Sequence[int]]]) -> None:
+    """Bound each section by the reviewed scan coordinates in each printed version."""
+    sections = [SubPoem(sub_id=f"{work.work_id}_{i + 1:02}", label=f"Tiết {i + 1}") for i in range(len(starts))]
+    for col, (meta_key, dest) in enumerate((("_han_meta", "han_lines"), ("_pa_meta", "pa_lines"), ("_dn_meta", "dn_lines"))):
+        boundaries = [tuple(section[col]) for section in starts]
+        for entry in work.metadata.get(meta_key, []):
+            point = (entry["page"], entry["y"])
+            i = bisect_right(boundaries, point) - 1
+            if i < 0:
+                continue
+            text = entry["text"]
+            if dest == "dn_lines" and _is_all_caps_title(text):
+                continue
+            getattr(sections[i], dest).append(text)
+    work.sub_poems = sections
+
+
 def _append_two_col_zone(
     work: WorkRecord,
     han_zone: Sequence[Dict[str, Any]],
@@ -672,17 +690,17 @@ def _segment_tvlt2(
                             continue
                     current_work.han_lines.append(h_txt)
                     current_work.metadata.setdefault("_han_meta", []).append(
-                        {"text": h_txt, "x1": hx1, "pw": pw, "page": pnum}
+                        {"text": h_txt, "x1": hx1, "y": hy1, "pw": pw, "page": pnum}
                     )
                 for v_it in zone_viet:
                     v_txt = _nfc(v_it.get("text", ""))
-                    vx1, _, _, _ = _box_bounds(v_it)
+                    vx1, vy1, _, _ = _box_bounds(v_it)
                     if not current_work.pa_title and _is_all_caps_title(v_txt):
                         current_work.pa_title = v_txt
                         continue
                     current_work.pa_lines.append(v_txt)
                     current_work.metadata.setdefault("_pa_meta", []).append(
-                        {"text": v_txt, "x1": vx1, "pw": pw, "page": pnum}
+                        {"text": v_txt, "x1": vx1, "y": vy1, "pw": pw, "page": pnum}
                     )
             zone_han = []
             zone_viet = []
@@ -756,7 +774,7 @@ def _segment_tvlt2(
                         else:
                             current_work.pa_lines.append(rest)
                             current_work.metadata.setdefault("_pa_meta", []).append(
-                                {"text": rest, "x1": x1, "pw": pw, "page": pnum}
+                                {"text": rest, "x1": x1, "y": y1, "pw": pw, "page": pnum}
                             )
                     idx += 1
                     continue
@@ -774,7 +792,7 @@ def _segment_tvlt2(
                         else:
                             current_work.dn_lines.append(rest)
                             current_work.metadata.setdefault("_dn_meta", []).append(
-                                {"text": rest, "x1": x1, "pw": pw, "page": pnum}
+                                {"text": rest, "x1": x1, "y": y1, "pw": pw, "page": pnum}
                             )
                     idx += 1
                     continue
@@ -798,7 +816,7 @@ def _segment_tvlt2(
                     if current_work is not None:
                         current_work.dn_lines.append(txt)
                         current_work.metadata.setdefault("_dn_meta", []).append(
-                            {"text": txt, "x1": x1, "pw": pw, "page": pnum}
+                            {"text": txt, "x1": x1, "y": y1, "pw": pw, "page": pnum}
                         )
                     idx += 1
                     continue
@@ -824,7 +842,7 @@ def _segment_tvlt2(
                     else:
                         current_work.pa_lines.append(txt)
                         current_work.metadata.setdefault("_pa_meta", []).append(
-                            {"text": txt, "x1": x1, "pw": pw, "page": pnum}
+                            {"text": txt, "x1": x1, "y": y1, "pw": pw, "page": pnum}
                         )
                 elif state == "DICH_NGHIA":
                     if not current_work.dn_lines and len(re.sub(r"[^A-Za-zÀ-ỹà-ỹ]", "", txt)) <= 3:
@@ -840,7 +858,7 @@ def _segment_tvlt2(
                     else:
                         current_work.dn_lines.append(txt)
                         current_work.metadata.setdefault("_dn_meta", []).append(
-                            {"text": txt, "x1": x1, "pw": pw, "page": pnum}
+                            {"text": txt, "x1": x1, "y": y1, "pw": pw, "page": pnum}
                         )
                 elif state == "DICH_THO":
                     current_work.dt_lines.append(txt)
@@ -849,6 +867,17 @@ def _segment_tvlt2(
                 continue
 
             # kind == "han"
+            reviewed_start = item.get("reviewed_work_start")
+            if reviewed_start:
+                _flush_zone()
+                _start_work(reviewed_start["work_id"], pnum, han_title=txt, pa_title=reviewed_start["pa_title"])
+                current_work.dn_title = reviewed_start["dn_title"]
+                current_work.metadata["section_starts"] = reviewed_start["section_starts"]
+                current_work.metadata["reviewed_opening"] = reviewed_start.get("reviewed_opening", [])
+                pending_work_id = None
+                idx += 1
+                continue
+
             compact_han = re.sub(r"\s+", "", txt)
             if _TVLT2_SECTION_DIVIDER_RE.match(compact_han):
                 idx += 1
@@ -927,7 +956,11 @@ def _segment_tvlt2(
 
     for work in works:
         _apply_work3_supplement(work, work3_paragraphs)
-        _subsegment_work21(work)
+        starts = work.metadata.get("section_starts")
+        if starts:
+            _subsegment_reviewed_work(work, starts)
+        else:
+            _subsegment_work21(work)
 
     return works
 

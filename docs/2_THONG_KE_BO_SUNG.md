@@ -27,5 +27,6 @@ Báo cáo rà soát cuốn *Thể loại từ Việt Nam thời trung đại* (`
 | 3 | *Lưu Hương kí* — Hồ Xuân Hương | `HN.336` | `567–571` / `574–578` | `4/4` bài từ | `1` bài *Thu tứ ca* + lời ghi |
 | 4 | *Cổ Duệ từ* — Nguyễn Phúc Miên Thẩm | *Từ học quý san* (1936) | `572–596` / `579–604` | `6/114` bài từ + Bạt | `108` bài từ (`98` đề mục) |
 
-## 3. Trạng Thái Hoàn Thành Toàn Nhóm (`main`)
-Cả 3 bộ sách (`CV04_VPO_01`: `1.259`, `CV04_VPO_02`: `2.170`, `CV04_VPO_03`: `4.929`) đã hợp nhất đủ 4 thành viên (`1.584` trang OCR GPU / `1.557` trang dóng hàng $\rightarrow$ **`8.358` cặp hợp lệ**, trong đó **`8.320` cặp** có `Dịch nghĩa`/`Dịch thơ`, vượt xa chỉ tiêu $\ge 8.000$ cặp, lỗi QA tổng **`6.16%`**, `MISSING = 0`, `TSV == XLSX = 100%`).
+## 3. Trạng thái bàn giao
+
+Ba bộ có **8.437 dòng gồm tiêu đề** và **7.956 dòng nội dung**. Bảng thống kê theo cuốn nằm trong [README](../README.md) và sheet THONG_KE của từng tệp Excel.
