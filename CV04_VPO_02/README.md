@@ -2,9 +2,9 @@
 
 ## 1. Kiểm kê nguồn
 
-- **Ấn bản và tệp nguồn.** *Thể loại từ Việt Nam thời trung đại* (kiểm kê ghi Phạm Văn Ánh / Nguyễn Xuân Diện – Nguyễn Quảng Tuân), PDF scan 645 trang do môn học cấp, lưu tại `raw_data/Thể loại từ VN thời trung đại - Phạm Văn Ánh.pdf`. Lớp chữ của PDF bị lỗi chữ Hán nên nhóm nhận dạng từ ảnh.
-- **Ánh xạ và phạm vi.** Số trang PDF = số trang sách + 7 đối với trang sách 1–593. OCR **414 trang** của Phần Ba, phần tuyển tập và tuyển dịch, tương ứng trang sách 127–540 (PDF 134–547). Dóng hàng **408 trang** sau khi bỏ PDF 378–380 (bốn bài thiếu nguyên văn) và PDF 545–547 (bảng tra từ điệu).
-- **Ngoài phạm vi OCR.** PDF 1–7 là bìa và mục lục đầu sách. PDF 8–133 là hai phần chuyên khảo tiếng Việt. PDF 548–645 là phụ lục và tài liệu tham khảo. Phụ lục 3 có ảnh tư liệu chữ Hán ở PDF 552–604, được kiểm kê theo các mục dưới đây.
+- **Ấn bản và tệp nguồn.** *Thể loại từ Việt Nam thời trung đại: Văn bản – Tác giả – Tác phẩm* của Phạm Văn Ánh, Nhà xuất bản Đại học Sư phạm (ISBN 978-604-54-4598-3). Tài liệu môn học cấp là bản PDF scan 645 trang, tên tệp “Thể loại từ VN thời trung đại - Phạm Văn Ánh.pdf”. Lớp chữ của PDF nhận sai chữ Hán nên nhóm nhận dạng từ ảnh.
+- **Ánh xạ và phạm vi.** Trong các khoảng trang in được kiểm kê bên dưới, số trang PDF = số trang sách + 7. OCR **414 trang** từ đầu Phần Ba đến ba trang đầu Phụ lục 2, tương ứng trang sách 127–540 (PDF 134–547). Dóng hàng **408 trang** sau khi bỏ PDF 378–380 (bốn bài thiếu nguyên văn) và PDF 545–547 (ba trang đầu bảng tra cứu ở Phụ lục 2).
+- **Ngoài phạm vi OCR.** PDF 1–7 là phần đầu sách (bìa, mục lục và lời nói đầu). PDF 8–133 là hai phần chuyên khảo. PDF 548–551 là phần tiếp theo của Phụ lục 2, PDF 552–604 là Phụ lục 3 và PDF 605–645 gồm tài liệu tham khảo cùng các trang cuối sách.
 
 ### 1.1. Bài từ khuyết nguyên văn
 
@@ -25,9 +25,11 @@ Ba bài khuyết một phần chữ Hán vẫn được dóng ở phần còn đ
 | Nguyễn Huy Oánh, bài 4 *Toại sơ hành trạng* (*Quế chi hương*) | 214–218 / 221–225 | Khuyết một chữ ở câu cuối, ghi `霸橋[MASK]詩` |
 | Phạm Nguyễn Du, bài 5 *Mậu Tuất niên tự kinh hồi Nghệ…* (*Hành hương tử*) | 296–297 / 303–304 | Khuyết hạ phiến (tám câu sau) do mất tờ 30 |
 
-### 1.2. Kiểm kê ảnh chữ Hán ở Phụ lục 3
+### 1.2. Ảnh nguyên bản chữ Hán trong Phụ lục 3 của sách
 
-| Quyển, tác giả và nguồn | Trang sách / PDF | Đã dịch ở Phần Ba | Phần chỉ có chữ Hán |
+Phụ lục 3 mang tên *Ảnh chụp một số văn bản từ Việt Nam (Nguyên bản chữ Hán)*, ở trang sách 545–596 (PDF 552–604). Bảng dưới đây đối chiếu bốn nguồn ảnh với phần tuyển dịch ở Phần Ba. Các trang ảnh chỉ dùng để kiểm kê. Những bài đã có bản dịch ở Phần Ba được tính ở phần tuyển dịch, còn phần chỉ có chữ Hán nằm ngoài số cặp dóng hàng.
+
+| Quyển, tác giả và nguồn | Trang sách / PDF | Nội dung có bản dịch ở Phần Ba | Nội dung kèm theo chưa có bản dịch ở Phần Ba |
 | --- | --- | --- | --- |
 | *Thạc Đình di cảo*, Nguyễn Huy Oánh (`A.3135`) | 547–556 / 554–563 | 9/9 bài từ | 0 bài từ |
 | *Hoa Thiều ngâm lục*, Phan Huy Chú (`A.2041`) | 557–566 / 564–573 | 1 bài Tựa và 8/8 bài từ | 9 bài thơ thất ngôn đi kèm |
@@ -41,12 +43,12 @@ Ba bài khuyết một phần chữ Hán vẫn được dóng ở phần còn đ
 | Cặp nội dung, không tính tiêu đề | **1.995** |
 | Dòng tiêu đề bài | 175 |
 | Tổng dòng trong TSV và dữ liệu Excel | 2.170 |
-| Dòng Hán trong [han.txt](03_text_sach/han.txt), gồm tiêu đề | 2.170 |
-| Dòng Việt trong [viet.txt](03_text_sach/viet.txt), gồm tiêu đề | 2.170 |
+| Dòng Hán trong han.txt, gồm tiêu đề | 2.170 |
+| Dòng Việt trong viet.txt, gồm tiêu đề | 2.170 |
 | Cặp nội dung có dịch nghĩa hoặc dịch thơ | 1.995 |
 | Dòng nội dung có cờ QA tự động | 66/1.995 (3,31%) |
 
-[TSV](04_dong_hang/VPO_02_parallel.tsv) và [Excel](04_dong_hang/VPO_02_parallel.xlsx) khớp từng ô. Hai tệp sạch khớp từng dòng với TSV. `viet.txt` ưu tiên dịch nghĩa, rồi dịch thơ, rồi dịch âm theo từng dòng. [Báo cáo QA](04_dong_hang/qa_report.json) ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 97/2.170 (4,47%) dòng được gắn cờ tự động.
+Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Hai tệp sạch khớp từng dòng với TSV. `viet.txt` ưu tiên dịch nghĩa, rồi dịch thơ, rồi dịch âm theo từng dòng. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 97/2.170 (4,47%) dòng được gắn cờ tự động.
 
 ## 3. Phương pháp dóng hàng
 
@@ -91,25 +93,10 @@ CV04_VPO_02/
 └── README.md
 ```
 
-Ảnh PNG được đặt tên theo số trang PDF. GitHub lưu 7 ảnh mẫu của cuốn này. Hai thư mục `han/` và `viet/` trong `02_ocr_tho/` chứa JSON nhận dạng theo trang.
+Ảnh PNG được đặt tên theo số trang PDF để tra ngược về bản scan. Hai thư mục `han/` và `viet/` trong `02_ocr_tho/` chứa JSON nhận dạng theo trang.
 
-## 5. Tái lập kết quả
+## 5. Tái lập và đối chiếu từ dữ liệu
 
-Chạy từ thư mục gốc của repo. Giữ JSON OCR trong `02_ocr_tho/` và phạm vi trang trong [cấu hình sách](../config/book_manifest.json). Các lệnh dưới đây tái tạo văn bản sạch và bảng dóng hàng từ OCR đã lưu, sau đó kiểm định cả ba bộ. Bước này chạy được trên CPU và ghi lại các tệp đầu ra của VPO_02.
-
-```powershell
-python -m pip install -r requirements.txt
-python -X utf8 main.py align --book VPO_02
-python -X utf8 main.py validate
-```
-
-Để chạy lại OCR, đặt đúng PDF nguồn trong `raw_data/` và cài PaddlePaddle, PaddleOCR, VietOCR cùng OpenCV tương thích với môi trường. Trích ảnh theo danh sách trang của bốn thành viên trong `config/member_splits.json` để giữ đủ phạm vi OCR, kể cả các trang bị bỏ ở bước dóng hàng. Chạy trên bản sao để giữ bộ JSON gốc dùng đối chiếu. Phiên bản thư viện và trọng số OCR có thể ảnh hưởng kết quả nhận dạng.
-
-```powershell
-foreach ($member in 'hieu', 'khanh', 'khoa', 'kin') {
-    python -X utf8 main.py extract --book VPO_02 --member $member --dpi 300
-}
-python -X utf8 main.py ocr --book VPO_02
-```
-
-Sau đó chạy lại `align` và `validate` ở trên.
+1. **Từ ảnh nguồn.** Dùng bản scan nêu ở mục 1 và giữ số trang PDF khi xuất PNG 300 DPI. Nhận dạng với PaddleOCR `chinese_cht` và VietOCR `vgg_transformer`, lưu văn bản và tọa độ theo trang. Có thể bắt đầu từ JSON OCR đi kèm. Khi nhận dạng lại, phiên bản thư viện và trọng số mô hình có thể làm thay đổi kết quả.
+2. **Dóng và hiệu đính.** Nhận dạng PDF 134–547 rồi bỏ PDF 378–380 và 545–547 khi dóng hàng. Đọc các khối xuyên trang theo tiêu đề bài, ghép từng phiên bản trong cùng một bài và đối chiếu ba trường hợp tàn khuyết ở mục 1.1.
+3. **Đối chiếu đầu ra.** So bốn cột của TSV với sheet `DONG_HANG` trong Excel, bỏ qua hàng tên cột của Excel. So từng dòng `han.txt` với cột Hán và từng dòng `viet.txt` với bản dịch được chọn theo thứ tự ưu tiên ở mục 2. Kiểm lại tổng số dòng, số tiêu đề và các dòng có cờ QA. Với các dòng nghi lệch, đối chiếu bằng ảnh scan cùng JSON OCR của trang tương ứng.
