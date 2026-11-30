@@ -1,16 +1,36 @@
-# CV04_VPO_01 — Hán Văn Tinh Túy (Lãng Nhân)
+# VPO_01 Hán Văn Tinh Túy
 
-- **Nhóm**: `CV04` | **Mã tác phẩm**: `VPO_01`
-- **Phạm vi**: Sách `1..375` (`PDF 7..381`, **375 trang OCR GPU** — đủ 4 thành viên)
+## 1. Nguồn tài liệu và công cụ
 
-## 1. Quy Trình & Công Cụ
-- **`01_nguon/`**: Ảnh PNG 300 DPI trích bằng `PyMuPDF` (`src/pdf_extractor.py`). Sách song ngữ in chung file PDF (trang chẵn `Hán + Phiên âm + Dịch nghĩa`, trang lẻ `Dịch thơ` đối diện hoặc trang tiêu đề) nên lưu chung theo số trang PDF (`0007.png`...; ảnh bulk bỏ qua trong `.gitignore`).
-- **`02_ocr_tho/`**: `PaddleOCR (chinese_cht)` cho chữ Hán + `VietOCR (vgg_transformer)` cho chữ Quốc ngữ (`375` cặp `han/*.json`, `viet/*.json`, `ocr_results.jsonl`, `ocr_run_summary.json`).
-- **`03_text_sach/`**: `han.txt`, `viet.txt` (`UTF-8 NFC`), khử nhầm nét Hán theo `Phiên âm` (`src/ocr_disambiguator.py`), phóng chiếu dấu câu (`src/phonetic_verifier.py`), xuất đồng bộ từng dòng với file `.tsv`.
-- **`04_dong_hang/`**: Dóng hàng 4 cột (`Hán - Dịch âm - Dịch nghĩa - Dịch thơ`) kèm dòng tiêu đề mỗi bài (`src/aligner.py`, `src/corpus_pipeline.py`); các bài không có dịch nghĩa (như *Thạch Hào lại*, *Thu dạ hoài ngâm*) để trống cột `Dịch nghĩa`.
+Ấn bản của **Lãng Nhân (Phùng Tất Đắc)**. Tệp nguồn được cấp cho nhóm là `raw_data/Hán văn tinh tuý - Lãng Nhân.pdf`.
 
-## 2. Thống kê dữ liệu bàn giao
+PDF scan 386 trang. Phạm vi xử lý là trang sách 1–375 (PDF 7–381). Ba bản Hán, dịch âm và dịch nghĩa thường in ở trang chẵn. Dịch thơ hoặc tiêu đề nằm ở trang lẻ đối diện. Cột dịch nghĩa để trống khi nguồn không có, như ở *Thạch Hào lại* và *Thu dạ hoài ngâm*.
 
-- **1.259 dòng gồm tiêu đề**, trong đó có **25 tiêu đề** và **1.234 dòng nội dung**.
-- QA tự động gắn cờ **39/1.234** dòng nội dung (**3.16%**). Các cờ độ dài và số đếm dùng để chọn mẫu rà soát.
-- TSV, XLSX và hai tệp văn bản sạch khớp theo dòng.
+**Khối lượng xử lý** gồm 375 trang OCR và 375 trang đầu vào dóng hàng. Nhóm dùng PyMuPDF để kết xuất PNG 300 DPI, OpenCV/Pillow để tiền xử lý và PaddleOCR phồn thể (`chinese_cht`) cùng VietOCR (`vgg_transformer`) cho OCR đã lưu. Python làm sạch, dóng hàng và xuất Excel OpenXML.
+
+## 2. Thống kê và tự kiểm tra
+
+| Chỉ số | Số lượng |
+| --- | ---: |
+| Cặp nội dung, không tính tiêu đề | **1.234** |
+| Dòng tiêu đề bài | 25 |
+| Tổng dòng trong TSV và dữ liệu Excel | 1.259 |
+| Dòng Hán trong [han.txt](03_text_sach/han.txt), gồm tiêu đề | 1.259 |
+| Dòng Việt trong [viet.txt](03_text_sach/viet.txt), gồm tiêu đề | 1.259 |
+| Cặp nội dung có dịch nghĩa hoặc dịch thơ | 1.226 |
+| Dòng nội dung có cờ QA tự động | 39/1.234 (3,16%) |
+
+[TSV](04_dong_hang/VPO_01_parallel.tsv) và sheet `DONG_HANG` của [Excel](04_dong_hang/VPO_01_parallel.xlsx) khớp từng ô. Sheet `THONG_KE` ghi số liệu tổng hợp. Hai tệp văn bản sạch dùng UTF-8 NFC và khớp từng dòng với TSV. `viet.txt` lấy dịch nghĩa trước, sau đó đến dịch thơ và dịch âm. [Báo cáo QA](04_dong_hang/qa_report.json) ghi 0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích. Cờ độ dài và lệch số đếm giúp chọn dòng đối soát. Tỷ lệ sai ngữ nghĩa cần được đánh giá trên mẫu đối chiếu với bản in.
+
+## 3. Phương pháp theo mục 9 của hướng dẫn
+
+1. **Lý do chọn.** Dóng theo bố cục trang đối diện để giữ đúng quan hệ giữa nguyên văn, phiên âm, dịch nghĩa và thơ dịch.
+2. **Đầu vào và đầu ra.** Ảnh PDF và JSON OCR theo trang là đầu vào. Ghép các hàng Hán–âm–nghĩa theo khối cùng trang. Ghép thơ dịch với trang chẵn liền trước dựa trên thứ tự và tọa độ OCR khi có đủ tọa độ. Đầu ra là bảng bốn cột Hán, Dịch âm, Dịch nghĩa, Dịch thơ và hai tệp văn bản sạch.
+3. **Cách kiểm chứng.** So từng ô của TSV với Excel, so văn bản sạch theo dòng và kiểm tra cờ trong báo cáo QA. Dùng ảnh scan để đối chiếu các trường hợp nghi lệch.
+4. **Rủi ro và phương án dự phòng.** Nếu bản dịch thơ khác số dòng, quy trình có thể ghép nhầm các câu liền kề. Dùng cặp ảnh đối diện để xác định lại ranh giới và giữ ô trống khi bản in thiếu vế. Đánh dấu chữ Hán không đọc được bằng `[MASK]`.
+5. **Khả năng tái lập.** Từ thư mục gốc, giữ OCR đã lưu trong `02_ocr_tho` và cấu hình trong `config`. Cài `requirements.txt` nếu cần, rồi chạy hai lệnh sau. Chạy lại OCR từ ảnh cần các mô hình OCR như mô tả ở [README gốc](../README.md).
+
+```powershell
+python -X utf8 main.py align --book VPO_01
+python -X utf8 main.py validate
+```

@@ -27,6 +27,8 @@ Báo cáo rà soát cuốn *Thể loại từ Việt Nam thời trung đại* (`
 | 3 | *Lưu Hương kí* — Hồ Xuân Hương | `HN.336` | `567–571` / `574–578` | `4/4` bài từ | `1` bài *Thu tứ ca* + lời ghi |
 | 4 | *Cổ Duệ từ* — Nguyễn Phúc Miên Thẩm | *Từ học quý san* (1936) | `572–596` / `579–604` | `6/114` bài từ + Bạt | `108` bài từ (`98` đề mục) |
 
-## 3. Trạng thái bàn giao
+## 3. Kết quả VPO_02
 
-Ba bộ có **8.494 dòng gồm tiêu đề** và **8.010 dòng nội dung**. Bảng thống kê theo cuốn nằm trong [README](../README.md) và sheet THONG_KE của từng tệp Excel.
+Bộ VPO_02 có 414 trang OCR và 408 trang đầu vào dóng hàng. Tổng 2.170 dòng gồm 175 tiêu đề và 1.995 cặp nội dung. Bảng Phụ lục 3 ở trên ghi phạm vi các ảnh đã kiểm kê.
+
+[Kết quả tự kiểm tra VPO_02](../CV04_VPO_02/README.md) · [Tổng số liệu CV04](../README.md)

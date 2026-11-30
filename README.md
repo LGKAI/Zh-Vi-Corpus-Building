@@ -4,7 +4,7 @@
 
 Xây dựng kho ngữ liệu song ngữ văn học Hán – Việt (thơ ca & văn xuôi) cấp câu/đoạn (dóng hàng Hán - Việt).
 
-- **Mã nhóm**: `CV04` — Trần Trung Hiếu *(Nhóm trưởng)*, Lê Gia Khánh, Phạm Chấn Khoa, Cái Hoàng Bảo Kin
+- **Mã đề tài**: `CV04` — Trần Trung Hiếu, Lê Gia Khánh, Phạm Chấn Khoa, Cái Hoàng Bảo Kin
 - **Hướng dẫn**: Chị **Lưu Như** | **Hạn nộp**: `30/11`
 
 ---
@@ -13,12 +13,14 @@ Xây dựng kho ngữ liệu song ngữ văn học Hán – Việt (thơ ca & v�
 
 Ba bộ PDF scan có 1.584 trang OCR. Bản nộp giữ bốn cột **Hán – Dịch âm – Dịch nghĩa – Dịch thơ** và ghi hai cách đếm.
 
-| Tác phẩm | Trang OCR | Trang đầu vào dóng hàng | Dòng gồm tiêu đề | Tiêu đề | Dòng nội dung | Cờ QA ở thân bài |
-| :-- | --: | --: | --: | --: | --: | --: |
-| [CV04_VPO_01](CV04_VPO_01/README.md) | 375 | 375 | 1.259 | 25 | 1.234 | 39/1.234 |
-| [CV04_VPO_02](CV04_VPO_02/README.md) | 414 | 408 | 2.170 | 175 | 1.995 | 66/1.995 |
-| [CV04_VPO_03](CV04_VPO_03/README.md) | 795 | 772 | 5.065 | 284 | 4.781 | 329/4.781 |
-| **Tổng** | **1.584** | **1.555** | **8.494** | **484** | **8.010** | **434/8.010 (5.42%)** |
+| Bộ | Trang OCR | Trang nạp để dóng hàng | Cặp nội dung | Tiêu đề | Dòng Hán | Dòng Việt | Cờ QA ở thân bài |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [VPO_01](CV04_VPO_01/README.md) | 375 | 375 | 1.234 | 25 | 1.259 | 1.259 | 39/1.234 |
+| [VPO_02](CV04_VPO_02/README.md) | 414 | 408 | 1.995 | 175 | 2.170 | 2.170 | 66/1.995 |
+| [VPO_03](CV04_VPO_03/README.md) | 795 | 772 | 4.781 | 284 | 5.065 | 5.065 | 329/4.781 |
+| **Tổng** | **1.584** | **1.555** | **8.010** | **484** | **8.494** | **8.494** | **434/8.010 (5,42%)** |
+
+Số dòng Hán và Việt tính cả tiêu đề. Trong 8.010 dòng nội dung, 7.987 có dịch nghĩa hoặc dịch thơ và 23 chỉ có dịch âm ở vế Việt.
 
 > **Phân công đóng góp**: Khoa `398` trang (`origin/khoa`), Hiếu `397` trang (`origin/hieu`), Khánh `396` trang (`khanh`), Kin `393` trang (`kin`). Chi tiết tại [`docs/3_PHAN_CONG_4_NGUOI.md`](docs/3_PHAN_CONG_4_NGUOI.md).
 
@@ -32,7 +34,8 @@ Ba bộ PDF scan có 1.584 trang OCR. Bản nộp giữ bốn cột **Hán – D
 ├── requirements.txt                  # PyMuPDF, openpyxl, Pillow, streamlit (+ tùy chọn GPU)
 ├── config/
 │   ├── book_manifest.json            # Ánh xạ VPO_01..03, lệch trang, phạm vi hợp lệ & loại trừ
-│   └── member_splits.json            # Bảng chia 1.583 trang cho 4 thành viên (+ PDF 7 ở VPO_01)
+│   ├── member_splits.json            # Bảng chia 1.583 trang cho 4 thành viên (+ PDF 7 ở VPO_01)
+│   └── vpo03_reviewed_works.json     # Bản hiệu đính theo số bài in và trang PDF
 ├── raw_data/                         # (git-ignored) 3 PDF gốc, Thông tin dữ liệu.png, Thiền Tông Chỉ Nam Tự.txt
 ├── CV04_VPO_01/                      # 01_nguon/, 02_ocr_tho/, 03_text_sach/, 04_dong_hang/, README.md
 ├── CV04_VPO_02/                      # (tương tự, Phần Ba PDF 134..547)
@@ -54,25 +57,28 @@ Ba bộ PDF scan có 1.584 trang OCR. Bản nộp giữ bốn cột **Hán – D
 - **Định dạng 4 cột chuẩn**: `Hán` | `Dịch âm` | `Dịch nghĩa` | `Dịch thơ`. Mỗi bài có **1 dòng tiêu đề riêng** trước thân bài; cột khuyết ở nguyên bản để `""` (như *Thu dạ hoài ngâm* thiếu `Dịch nghĩa`, văn xuôi thiếu `Dịch thơ`).
 - **Đồng bộ tệp bàn giao**: `.tsv` (UTF-8, không header, phân tách `\t`) khớp 100% với sheet `DONG_HANG` (hàng 1 là tiêu đề 4 cột) của `.xlsx` kèm sheet `THONG_KE`. `03_text_sach/{han,viet}.txt` chuẩn `UTF-8 NFC`, đồng bộ 1-1 theo dòng với `.tsv` (khi chạy `align`).
 - **5 tiêu chí phương pháp đề xuất**:
-  1. *Lý do chọn*: `PyMuPDF` (300 DPI đa nền tảng), `PaddleOCR chinese_cht` + `VietOCR vgg_transformer`, khử nhầm nét Hán bằng `Phiên âm` (`M.E.D. Levenshtein` $S_1 \cap S_2$, `105` cụm nhầm nét, `764` mục từ điển Hán–Việt lõi), tách mệnh đề song hành văn xuôi/biền ngẫu và DP Gale-Church + neo từ vựng/số đếm.
+  1. **Lý do chọn.** OCR phồn thể kết hợp OCR tiếng Việt phù hợp với hai hệ chữ. Đối chiếu phiên âm bằng Levenshtein giúp phát hiện chữ Hán nhận nhầm. Dóng theo bố cục và theo từng tác phẩm giúp giữ đúng ranh giới khi hai bản in khác cách chia dòng.
   2. *Đầu vào / Đầu ra*: 3 PDF scan và bản dịch bổ sung VPO_03. Mỗi cuốn có ảnh, OCR thô, văn bản sạch, bảng dóng hàng và báo cáo QA.
   3. *Kiểm chứng*: So khớp TSV, XLSX và hai tệp văn bản sạch. Các cờ tự động về độ dài, số đếm và cấu trúc giúp chọn dòng đối soát scan.
-  4. *Rủi ro & dự phòng*: Cắt header 7%, lọc đường kẻ chú thích (`VPO_02`), bù trang trắng `PDF 25` (`VPO_03`), hỗ trợ bảo toàn `[MASK]`/`□` và chỉnh sửa tay qua CAT Workbench.
+  4. *Rủi ro & dự phòng*: Cắt header 7%, lọc đường kẻ chú thích (`VPO_02`), bù trang trắng `PDF 25` (`VPO_03`), chuẩn hóa chữ khuyết thành `[MASK]` và chỉnh sửa tay qua CAT Workbench.
   5. *Tái lập*: Cấu hình tập trung ở `config/`, xuất `.xlsx` thuần thư viện chuẩn Python (zero-dependency), chạy lại qua `main.py`.
 
 ---
 
-## 4. Lệnh Chạy Nhanh
+## 4. Tái lập và kiểm tra
+
+Chạy lệnh từ thư mục gốc. Cài phụ thuộc bằng `python -m pip install -r requirements.txt`. Bước dóng hàng dùng JSON OCR đã lưu, cấu hình và bản dịch nghĩa bổ sung của VPO_03. Giữ cả các tệp đó khi tái lập. Trích ảnh toàn bộ cần các PDF gốc do môn học cấp. Chạy lại OCR từ ảnh cần thêm PaddleOCR phồn thể và VietOCR, với phụ thuộc GPU theo môi trường chạy.
+
 
 ```powershell
-python main.py extract --member khanh --dpi 300   # Trích xuất ảnh 300 DPI theo thành viên (khoa/hieu/khanh/kin)
-python main.py align --book ALL                   # Dóng hàng 4 cột từ toàn bộ JSON trong 02_ocr_tho/
-python main.py validate                           # Kiểm định QA & đối chiếu TSV == XLSX trên CV04_VPO_01..03
-python -m unittest discover -s tests -v           # Chạy 10 bài test tự động (cô lập trong thư mục tạm)
-python main.py web                                # Mở giao diện Streamlit CAT Workbench
+python -X utf8 main.py extract --member khanh --dpi 300   # Trích xuất ảnh 300 DPI theo thành viên (khoa/hieu/khanh/kin)
+python -X utf8 main.py align --book ALL                   # Dóng hàng 4 cột từ toàn bộ JSON trong 02_ocr_tho/
+python -X utf8 main.py validate                           # Kiểm định QA & đối chiếu TSV == XLSX trên CV04_VPO_01..03
+python -X utf8 -m unittest discover -s tests -v           # Chạy 10 bài test tự động (cô lập trong thư mục tạm)
+python -X utf8 main.py web                                # Mở giao diện Streamlit CAT Workbench
 ```
 
-> **Lưu ý**: Không chạy `python main.py run` trên thư mục gốc vì lệnh này ghi đè `CV04_VPO_01..03/` bằng bộ dữ liệu mẫu Pilot (`32/8/15` dòng).
+> **Lưu ý**: Không chạy `python -X utf8 main.py run` trên thư mục gốc vì lệnh này ghi đè `CV04_VPO_01..03/` bằng bộ dữ liệu mẫu Pilot (`32/8/15` dòng).
 
 ---
 
@@ -80,13 +86,9 @@ python main.py web                                # Mở giao diện Streamlit C
 
 ### 5.1. Nộp gì?
 
-| Hạng mục | Nội dung |
-| :--- | :--- |
-| **3 thư mục dữ liệu** | `CV04_VPO_01/`, `CV04_VPO_02/`, `CV04_VPO_03/` (mỗi mã tác phẩm 1 thư mục) |
-| **Mã nguồn tái lập** | `src/`, `config/`, `web_app/`, `tests/`, `main.py`, `requirements.txt` (hoặc link GitHub) |
-| **Tài liệu** | `README.md` (gốc + từng thư mục), `docs/` (kiểm kê nguồn, thống kê bổ sung, phân công) |
+Thông báo yêu cầu dữ liệu và một báo cáo dưới 5 trang. Dữ liệu được tổ chức theo ba mã tác phẩm. Kho GitHub lưu phần mã và cấu hình tái lập, README của từng bộ và các ghi chép kiểm kê. [Báo cáo PDF](docs/CV04_Report.pdf)
 
-### 5.2. Cấu trúc bắt buộc mỗi thư mục `CV04_VPO_0x/`
+### 5.2. Cấu trúc mỗi thư mục `CV04_VPO_0x/`
 
 ```text
 CV04_VPO_0x/
@@ -102,9 +104,9 @@ CV04_VPO_0x/
 - **Tên file**: `<MA_TAC_PHAM>_parallel.tsv` và `<MA_TAC_PHAM>_parallel.xlsx`.
 - **4 cột cố định**: `Hán` | `Dịch âm` | `Dịch nghĩa` | `Dịch thơ`; cột nào nguyên bản không có thì để trống.
 - **Tiêu đề bài**: Mỗi bài có 1 dòng tiêu đề riêng ngay trước nội dung, các thành phần đặt đúng cột.
-- **`.tsv`**: UTF-8, mỗi cặp 1 dòng, phân tách đúng 1 ký tự TAB, không dòng tiêu đề cột.
+- **`.tsv`**: UTF-8, mỗi dòng có bốn trường phân cách bằng ba ký tự tab, không chứa hàng tên cột.
 - **`.xlsx`**: Sheet `DONG_HANG` (hàng 1 là tên 4 cột), nội dung khớp 100% với `.tsv`; không gộp ô, không dòng trống, không cột STT.
-- **Chữ mờ/khuyết**: Đánh dấu [MASK] theo ảnh nguồn. Các chỗ hiệu đính đã so ảnh được ghi theo trang trong config/book_manifest.json.
+- **Chữ mờ/khuyết**: Đánh dấu [MASK] theo ảnh nguồn. Các hiệu đính được ghi theo trang trong [cấu hình nguồn](config/book_manifest.json) và theo bài trong [bản hiệu đính VPO_03](config/vpo03_reviewed_works.json).
 
 ### 5.4. Chỉ tiêu & quy tắc đóng gói
 
@@ -112,4 +114,4 @@ CV04_VPO_0x/
 - **Chất lượng**: Ngưỡng lỗi theo hướng dẫn là 30% trên mẫu đối soát. Cờ QA tự động và số dòng tiêu đề được báo trong sheet THONG_KE và qa_report.json.
 - **Không chứa**: mật khẩu, token/API key (`kaggle.json`, `.env`), thư mục tạm (`.venv/`, `staging/`, `__pycache__/`).
 - **Không đặt tên** kiểu `final`, `final2`, `final_new`.
-- **Hạn nộp**: `30/11`.
+- **Hạn nộp** theo thông báo là 23h59 ngày 30/11/2026. ZIP gồm dữ liệu và một báo cáo dưới 5 trang. Tên ZIP theo mẫu `MãĐềTài_MSV1_MSV2_MSV3_MSV4.zip`, với MSSV nhóm trưởng đứng đầu rồi đến các thành viên theo thứ tự đăng ký. [Báo cáo PDF](docs/CV04_Report.pdf)
