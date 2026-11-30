@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | 1–16 | Ngoài phạm vi | Bìa, lời giới thiệu, phàm lệ và tiểu dẫn đầu tập |
 | 25 | Chọn trang OCR | Trang scan trắng |
-| 493–518 | Chọn trang OCR | Nguyên văn Nôm *Cư trần lạc đạo phú* (Trần Nhân Tông) |
+| 493–518 | Chọn trang OCR | PDF 493–495 còn phiên âm và dịch cuối bài *Thầy trò hỏi đáp* trước phần Nôm *Cư trần lạc đạo phú*. Phần cuối bài Hán–Việt được khôi phục bằng cách đọc trực tiếp PDF 493–495, cùng bản chữ Hán ở PDF 491. Ba ảnh 0493–0495 nằm trong 01_nguon để đối chiếu và không tính vào số trang OCR. |
 | 519–525 | Chọn trang OCR | Nguyên văn Nôm *Đắc thú lâm tuyền thành đạo ca* (Trần Nhân Tông) |
 | 688–703 | Chọn trang OCR | Nguyên văn Nôm *Vịnh Vân-yên tự phú* (Huyền Quang) |
 | 323–324 | Dóng hàng | Trang khảo đính đã OCR |
@@ -22,21 +22,25 @@
 
 | Chỉ số | Số lượng |
 | --- | ---: |
-| Cặp nội dung, không tính tiêu đề | **4.781** |
-| Dòng tiêu đề bài | 284 |
-| Tổng dòng trong TSV và dữ liệu Excel | 5.065 |
-| Dòng Hán trong han.txt, gồm tiêu đề | 5.065 |
-| Dòng Việt trong viet.txt, gồm tiêu đề | 5.065 |
-| Cặp nội dung có dịch nghĩa hoặc dịch thơ | 4.766 |
-| Dòng nội dung có cờ QA tự động | 329/4.781 (6,88%) |
+| Cặp nội dung, không tính tiêu đề | **4.805** |
+| Dòng tiêu đề bài | 289 |
+| Tổng dòng trong TSV và dữ liệu Excel | 5.094 |
+| Dòng Hán trong han.txt, gồm tiêu đề | 5.094 |
+| Dòng Việt trong viet.txt, gồm tiêu đề | 5.094 |
+| Cặp nội dung có dịch nghĩa hoặc dịch thơ | 4.790 |
+| Dòng nội dung có cờ QA tự động | 264/4.805 (5,49%) |
 
-Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Hai tệp sạch khớp từng dòng với TSV. `viet.txt` ưu tiên dịch nghĩa, rồi dịch thơ, rồi dịch âm theo từng dòng. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 338/5.065 (6,67%) dòng được gắn cờ tự động.
+Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Hai tệp sạch khớp từng dòng với TSV. `viet.txt` ưu tiên dịch nghĩa, rồi dịch thơ, rồi dịch âm theo từng dòng. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 272/5.094 (5,34%) dòng được gắn cờ tự động.
 
 ## 3. Phương pháp dóng hàng
 
 ### 3.1. Công cụ, mô hình và dữ liệu
 
-**Đầu vào và công cụ.** PyMuPDF kết xuất PDF thành ảnh PNG 300 DPI. OpenCV/Pillow xử lý ảnh và vùng đọc trước khi nhận dạng. PaddleOCR với cấu hình `chinese_cht` đọc chữ Hán phồn thể. VietOCR với mô hình `vgg_transformer` đọc phiên âm Quốc ngữ và các bản dịch tiếng Việt. Hai mô hình được chọn theo hệ chữ của từng vùng. JSON OCR theo trang lưu văn bản và tọa độ hộp chữ để phục vụ dóng và rà soát cùng bản dịch nghĩa bổ sung và cấu hình hiệu đính.
+**Đầu vào.** Ảnh từ bản PDF scan và JSON OCR có văn bản, tọa độ hộp chữ theo từng trang. Có thêm bản dịch nghĩa bổ sung cho VPO_03.
+
+- **PyMuPDF** xuất ảnh PNG ở 300 DPI theo số trang PDF. **OpenCV và Pillow** hỗ trợ xử lý ảnh và vùng đọc.
+- **PaddleOCR** (`chinese_cht`) đọc chữ Hán phồn thể. **VietOCR** (`vgg_transformer`) đọc phiên âm Quốc ngữ và bản dịch tiếng Việt. Hai mô hình được chọn theo hệ chữ của từng vùng.
+- **Python** làm sạch, tách tác phẩm, dóng hàng và xuất dữ liệu đồng bộ.
 
 **Đầu ra.** Mã Python làm sạch và dóng từ JSON OCR đã lưu. Bảng kết quả có bốn cột theo thứ tự Hán, Dịch âm, Dịch nghĩa và Dịch thơ, với dòng tiêu đề đặt trước từng bài. TSV dùng UTF-8, không có hàng tên cột. Excel OpenXML có hai sheet `DONG_HANG` và `THONG_KE`. Văn bản sạch gồm hai tệp UTF-8 NFC, mỗi tệp một ngôn ngữ và cùng thứ tự với TSV.
 
@@ -46,13 +50,19 @@ Cuốn sách có thơ, kệ, phú và văn xuôi, trong đó có trang in hai c�
 
 1. Nhận diện tiêu đề, thứ tự đọc hai cột và các khối Hán, phiên âm, dịch nghĩa, dịch thơ từ JSON OCR. Áp dụng các hiệu đính sau khi đối chiếu từng trang và xác định mốc bắt đầu tác phẩm. Chẳng hạn, các mốc của *Tụng cổ* dùng số trang và tọa độ OCR để phân đoạn.
 2. Với thơ và kệ, dóng dòng Hán–âm theo thứ tự, số chữ và âm đọc. Khi cần bù dòng OCR bị sót, dùng quy hoạch động cho phép bỏ qua vị trí thiếu. Với văn xuôi, tách câu hoặc vế câu theo dấu câu, rồi dùng quy hoạch động ghép Hán–dịch nghĩa theo độ dài, điểm neo từ vựng và số đếm. Phân bổ phiên âm theo các đoạn Hán đã ghép. Cột Dịch thơ để trống ở đoạn văn xuôi không có bản thơ.
-3. Nạp bản dịch nghĩa bổ sung cho bài 3 và áp dụng các chỉnh sửa đã đối chiếu theo tác phẩm. Nhóm đối chiếu 104 dòng của 11 bài với ảnh nguồn, tăng ròng 54 dòng nội dung.
+3. Nạp bản dịch nghĩa bổ sung cho bài 3 và áp dụng các chỉnh sửa đã đối chiếu theo tác phẩm. Một đợt trước đó đã đối chiếu 104 dòng của 11 bài với ảnh nguồn.
 
 ### 3.3. Kiểm chứng, rủi ro và phương án dự phòng
 
-Chạy kiểm tra bốn cột, so từng ô giữa TSV và Excel, rồi so từng dòng của hai tệp sạch với TSV. Báo cáo QA đánh dấu các dấu hiệu như lệch độ dài hoặc số đếm. Các cờ dùng để chọn dòng đối chiếu, còn đánh giá sai nghĩa cần đọc cả hai vế trên mẫu đối chiếu với bản in.
+Chạy kiểm tra bốn cột, so từng ô giữa TSV và Excel, rồi so từng dòng của hai tệp sạch với TSV. Báo cáo QA đánh dấu các dấu hiệu như lệch độ dài hoặc số đếm. Các cờ dùng để chọn dòng đối chiếu, còn đánh giá sai nghĩa cần đọc các vế tương ứng trên bản in.
 
 Thứ tự OCR có thể đảo cột, bỏ sót câu hoặc đưa ghi chú vào bản dịch. Rà riêng đoạn chuyển cột, đoạn chuyển giữa văn xuôi và kệ, và các cụm có nhiều cờ QA. Nếu mất cả một phần nguồn, đối chiếu bản in hoặc bản bổ sung đã ghi nguồn trước khi hiệu đính. Giữ ô trống khi bản in thiếu bản tương ứng. Dùng `[MASK]` cho chữ Hán không đọc được.
+
+Ở *Phổ thuyết tứ sơn*, phân biệt đoạn giảng với từng bài kệ theo các mục trên bản in. Ở *Hạnh ngộ*, dóng theo bốn câu Hán và giữ cả hai bản dịch thơ ở từng câu. Với đoạn cuối *Hịch tướng sĩ*, đọc lại chữ Hán và chia theo các mệnh đề có bản phiên âm và dịch nghĩa tương ứng.
+
+Lượt đối soát bản in dựng lại **425 dòng nội dung trong 26 cụm**. Tệp `qa_report.json` đánh dấu 400 dòng thân bài cần rà âm đọc Hán–Việt. Tệp QA ghi số dòng TSV của các cụm đã hiệu đính và các dòng cần ưu tiên rà.
+
+Vòng này đọc lại các đoạn ở PDF 185–186, 202–203, 246–248, 252–253, 255, 287–289, 400, 766 và 855–858. Các thay đổi gồm phục hồi tiêu đề *Thói đời hư ảo*, ghép lại tiêu đề ba dòng của bài gửi Cúc Đường và dóng lại đoạn cuối *Phú hoa sen giếng ngọc*. Các bài *Ca tụng đạo học của Thánh Tông*, *Vật không thể tùy theo mọi người*, *Trì giới và nhẫn nhục* và *Họa thơ Thượng sĩ Tuệ Trung* được hiệu đính để bỏ tên người dịch, chú thích lẫn vào câu và sửa các vế bị lệch.
 
 ## 4. Cấu trúc thư mục
 

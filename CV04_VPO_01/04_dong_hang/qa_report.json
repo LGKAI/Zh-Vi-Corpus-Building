@@ -1,11 +1,12 @@
 {
-  "total_pairs": 1259,
-  "valid_pairs": 1259,
-  "valid_checked_pairs": 1259,
-  "error_pairs": 40,
-  "num_error_pairs": 40,
-  "clean_pairs": 1219,
-  "error_rate": 0.031771,
+  "total_pairs": 1255,
+  "valid_pairs": 1255,
+  "valid_checked_pairs": 1255,
+  "error_pairs": 41,
+  "num_error_pairs": 41,
+  "clean_pairs": 1214,
+  "metric_scope": "automatic_rule_flags",
+  "error_rate": 0.032669,
   "passes_acceptance_threshold": true,
   "passes_threshold_30pct": true,
   "passes_internal_target": true,
@@ -13,7 +14,7 @@
   "is_valid": true,
   "error_counts_by_type": {
     "MISSING": 0,
-    "OMISSION": 35,
+    "OMISSION": 36,
     "ADDITION": 5,
     "FORMAT_ERROR": 0,
     "LEFTOVER_MARKER": 0,
@@ -21,14 +22,14 @@
   },
   "error_breakdown": {
     "MISSING": 0,
-    "OMISSION": 35,
+    "OMISSION": 36,
     "ADDITION": 5,
     "FORMAT_ERROR": 0,
     "LEFTOVER_MARKER": 0,
     "NUMBER_MISMATCH": 0
   },
   "missing_count": 0,
-  "omission_count": 35,
+  "omission_count": 36,
   "addition_count": 5,
   "format_error_count": 0,
   "leftover_marker_count": 0,
@@ -72,7 +73,7 @@
       "severity": "warning",
       "reason": "Length ratio 0.43 < 0.7 (3 Viet words / 7 Han chars).",
       "han": "而出於孝情者也",
-      "viet": "hiều cho dân"
+      "viet": "hiếu cho dân"
     },
     {
       "row_index": 182,
@@ -139,7 +140,7 @@
       "viet": "Quanh co, khuất khúc,"
     },
     {
-      "row_index": 418,
+      "row_index": 417,
       "category": "ADDITION",
       "severity": "warning",
       "reason": "Length ratio 6.80 > 4.5 (68 Viet words / 10 Han chars).",
@@ -147,7 +148,7 @@
       "viet": "những đường ngói tiếp giáp nhau so-le nhiều hơn những sợi vải, sợi tơ che phủ khắp mình trực lan hoành hạm đa ư cửu thồ chi thành quách; những lan-can thẳng những ván hiên-ngang nhiều hơn những thành quách của chín châu; quản huyền âu nha, đa ư thị nhân chi ngôn ngữ tiếng đàn sáo ổn ào nhiều hơn tiếng người trong chợ"
     },
     {
-      "row_index": 426,
+      "row_index": 425,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.56 < 0.7 (5 Viet words / 9 Han chars).",
@@ -155,7 +156,7 @@
       "viet": "Sáu nước ví thương dân"
     },
     {
-      "row_index": 429,
+      "row_index": 428,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.45 < 0.7 (5 Viet words / 11 Han chars).",
@@ -163,7 +164,7 @@
       "viet": "Muôn đời ai diệt phân"
     },
     {
-      "row_index": 430,
+      "row_index": 429,
       "category": "ADDITION",
       "severity": "warning",
       "reason": "Length ratio 4.83 > 4.5 (29 Viet words / 6 Han chars).",
@@ -171,7 +172,7 @@
       "viet": "Giả sử nhà Tân yêu thương dân sáu nước, thì làm vua không những ba đời mà có thể đến muôn đời tai có thể diệt cả họ được-"
     },
     {
-      "row_index": 469,
+      "row_index": 468,
       "category": "ADDITION",
       "severity": "warning",
       "reason": "Length ratio 10.00 > 4.5 (10 Viet words / 1 Han chars).",
@@ -179,7 +180,7 @@
       "viet": "Đương lúc lạnh buốt ây, trời cho bọn cường hồ,"
     },
     {
-      "row_index": 517,
+      "row_index": 516,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (2 Viet words / 3 Han chars).",
@@ -187,7 +188,15 @@
       "viet": "NHỚ AI"
     },
     {
-      "row_index": 555,
+      "row_index": 521,
+      "category": "OMISSION",
+      "severity": "warning",
+      "reason": "Length ratio 0.50 < 0.7 (6 Viet words / 12 Han chars).",
+      "han": "涓涓嫦娥月，三五二八盈又缺。",
+      "viet": "Trăng mờ còn lúc tỏ ra,"
+    },
+    {
+      "row_index": 553,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.54 < 0.7 (7 Viet words / 13 Han chars).",
@@ -195,7 +204,7 @@
       "viet": "Ta thương tình mới hỏi: nghề này"
     },
     {
-      "row_index": 599,
+      "row_index": 597,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.60 < 0.7 (6 Viet words / 10 Han chars).",
@@ -203,7 +212,7 @@
       "viet": "nêu quả cháy rụi hết cả"
     },
     {
-      "row_index": 600,
+      "row_index": 598,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.62 < 0.7 (5 Viet words / 8 Han chars).",
@@ -211,7 +220,7 @@
       "viet": "lại càng nên mừng hơn"
     },
     {
-      "row_index": 607,
+      "row_index": 605,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (4 Viet words / 6 Han chars).",
@@ -219,7 +228,7 @@
       "viet": "Người ta thường nói"
     },
     {
-      "row_index": 623,
+      "row_index": 621,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (4 Viet words / 6 Han chars).",
@@ -227,7 +236,7 @@
       "viet": "Kẻ sĩ giữ tiềng"
     },
     {
-      "row_index": 627,
+      "row_index": 625,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.42 < 0.7 (5 Viet words / 12 Han chars).",
@@ -235,7 +244,7 @@
       "viet": "đời nhiều kẻ ngại-ngùng"
     },
     {
-      "row_index": 631,
+      "row_index": 629,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (6 Viet words / 9 Han chars).",
@@ -243,7 +252,7 @@
       "viet": "Thây văn chương bác uần-súc"
     },
     {
-      "row_index": 637,
+      "row_index": 635,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.62 < 0.7 (5 Viet words / 8 Han chars).",
@@ -251,7 +260,7 @@
       "viet": "có thể nói được rồi,"
     },
     {
-      "row_index": 644,
+      "row_index": 642,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.60 < 0.7 (6 Viet words / 10 Han chars).",
@@ -259,7 +268,7 @@
       "viet": "Nay may có trận hỏa tai"
     },
     {
-      "row_index": 646,
+      "row_index": 644,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (4 Viet words / 6 Han chars).",
@@ -267,15 +276,15 @@
       "viet": "nhà tường cháy đen"
     },
     {
-      "row_index": 648,
+      "row_index": 646,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.62 < 0.7 (5 Viet words / 8 Han chars).",
-      "han": "乃可以顯白而不污",
-      "viet": "mới hiền nhiên không nho"
+      "han": "乃可以顯白而不污。",
+      "viet": "mới hiển nhiên không nhơ."
     },
     {
-      "row_index": 673,
+      "row_index": 671,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.43 < 0.7 (3 Viet words / 7 Han chars).",
@@ -283,7 +292,7 @@
       "viet": "Ta ngắm xem:"
     },
     {
-      "row_index": 727,
+      "row_index": 725,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.62 < 0.7 (5 Viet words / 8 Han chars).",
@@ -291,7 +300,7 @@
       "viet": "nều may mà thành-công"
     },
     {
-      "row_index": 754,
+      "row_index": 752,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.62 < 0.7 (5 Viet words / 8 Han chars).",
@@ -299,7 +308,7 @@
       "viet": "Mộ-dung Thùy. Thùy tâu"
     },
     {
-      "row_index": 815,
+      "row_index": 813,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.60 < 0.7 (6 Viet words / 10 Han chars).",
@@ -307,7 +316,7 @@
       "viet": "mà dùng thì làm hỏng việc"
     },
     {
-      "row_index": 823,
+      "row_index": 820,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.60 < 0.7 (6 Viet words / 10 Han chars).",
@@ -315,7 +324,7 @@
       "viet": "mỗi khi nói chuyện với Quát"
     },
     {
-      "row_index": 848,
+      "row_index": 845,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.56 < 0.7 (5 Viet words / 9 Han chars).",
@@ -323,7 +332,7 @@
       "viet": "sau diệt được kinh-sở."
     },
     {
-      "row_index": 854,
+      "row_index": 851,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.64 < 0.7 (7 Viet words / 11 Han chars).",
@@ -331,7 +340,7 @@
       "viet": "nghc lời không dùng được mà bỏ"
     },
     {
-      "row_index": 861,
+      "row_index": 858,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.55 < 0.7 (6 Viet words / 11 Han chars).",
@@ -339,7 +348,7 @@
       "viet": "cũng vì vua ham công-danh"
     },
     {
-      "row_index": 883,
+      "row_index": 880,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (6 Viet words / 9 Han chars).",
@@ -347,7 +356,7 @@
       "viet": "Còn bệnh nào to hơn nữ"
     },
     {
-      "row_index": 1183,
+      "row_index": 1179,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.62 < 0.7 (5 Viet words / 8 Han chars).",
@@ -395,7 +404,7 @@
       "severity": "warning",
       "reason": "Length ratio 0.43 < 0.7 (3 Viet words / 7 Han chars).",
       "han": "而出於孝情者也",
-      "viet": "hiều cho dân"
+      "viet": "hiếu cho dân"
     },
     {
       "row_index": 182,
@@ -462,7 +471,7 @@
       "viet": "Quanh co, khuất khúc,"
     },
     {
-      "row_index": 418,
+      "row_index": 417,
       "category": "ADDITION",
       "severity": "warning",
       "reason": "Length ratio 6.80 > 4.5 (68 Viet words / 10 Han chars).",
@@ -470,7 +479,7 @@
       "viet": "những đường ngói tiếp giáp nhau so-le nhiều hơn những sợi vải, sợi tơ che phủ khắp mình trực lan hoành hạm đa ư cửu thồ chi thành quách; những lan-can thẳng những ván hiên-ngang nhiều hơn những thành quách của chín châu; quản huyền âu nha, đa ư thị nhân chi ngôn ngữ tiếng đàn sáo ổn ào nhiều hơn tiếng người trong chợ"
     },
     {
-      "row_index": 426,
+      "row_index": 425,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.56 < 0.7 (5 Viet words / 9 Han chars).",
@@ -478,7 +487,7 @@
       "viet": "Sáu nước ví thương dân"
     },
     {
-      "row_index": 429,
+      "row_index": 428,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.45 < 0.7 (5 Viet words / 11 Han chars).",
@@ -486,7 +495,7 @@
       "viet": "Muôn đời ai diệt phân"
     },
     {
-      "row_index": 430,
+      "row_index": 429,
       "category": "ADDITION",
       "severity": "warning",
       "reason": "Length ratio 4.83 > 4.5 (29 Viet words / 6 Han chars).",
@@ -494,7 +503,7 @@
       "viet": "Giả sử nhà Tân yêu thương dân sáu nước, thì làm vua không những ba đời mà có thể đến muôn đời tai có thể diệt cả họ được-"
     },
     {
-      "row_index": 469,
+      "row_index": 468,
       "category": "ADDITION",
       "severity": "warning",
       "reason": "Length ratio 10.00 > 4.5 (10 Viet words / 1 Han chars).",
@@ -502,7 +511,7 @@
       "viet": "Đương lúc lạnh buốt ây, trời cho bọn cường hồ,"
     },
     {
-      "row_index": 517,
+      "row_index": 516,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (2 Viet words / 3 Han chars).",
@@ -510,7 +519,15 @@
       "viet": "NHỚ AI"
     },
     {
-      "row_index": 555,
+      "row_index": 521,
+      "category": "OMISSION",
+      "severity": "warning",
+      "reason": "Length ratio 0.50 < 0.7 (6 Viet words / 12 Han chars).",
+      "han": "涓涓嫦娥月，三五二八盈又缺。",
+      "viet": "Trăng mờ còn lúc tỏ ra,"
+    },
+    {
+      "row_index": 553,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.54 < 0.7 (7 Viet words / 13 Han chars).",
@@ -518,7 +535,7 @@
       "viet": "Ta thương tình mới hỏi: nghề này"
     },
     {
-      "row_index": 599,
+      "row_index": 597,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.60 < 0.7 (6 Viet words / 10 Han chars).",
@@ -526,7 +543,7 @@
       "viet": "nêu quả cháy rụi hết cả"
     },
     {
-      "row_index": 600,
+      "row_index": 598,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.62 < 0.7 (5 Viet words / 8 Han chars).",
@@ -534,7 +551,7 @@
       "viet": "lại càng nên mừng hơn"
     },
     {
-      "row_index": 607,
+      "row_index": 605,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (4 Viet words / 6 Han chars).",
@@ -542,7 +559,7 @@
       "viet": "Người ta thường nói"
     },
     {
-      "row_index": 623,
+      "row_index": 621,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (4 Viet words / 6 Han chars).",
@@ -550,7 +567,7 @@
       "viet": "Kẻ sĩ giữ tiềng"
     },
     {
-      "row_index": 627,
+      "row_index": 625,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.42 < 0.7 (5 Viet words / 12 Han chars).",
@@ -558,7 +575,7 @@
       "viet": "đời nhiều kẻ ngại-ngùng"
     },
     {
-      "row_index": 631,
+      "row_index": 629,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (6 Viet words / 9 Han chars).",
@@ -566,7 +583,7 @@
       "viet": "Thây văn chương bác uần-súc"
     },
     {
-      "row_index": 637,
+      "row_index": 635,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.62 < 0.7 (5 Viet words / 8 Han chars).",
@@ -574,7 +591,7 @@
       "viet": "có thể nói được rồi,"
     },
     {
-      "row_index": 644,
+      "row_index": 642,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.60 < 0.7 (6 Viet words / 10 Han chars).",
@@ -582,7 +599,7 @@
       "viet": "Nay may có trận hỏa tai"
     },
     {
-      "row_index": 646,
+      "row_index": 644,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (4 Viet words / 6 Han chars).",
@@ -590,15 +607,15 @@
       "viet": "nhà tường cháy đen"
     },
     {
-      "row_index": 648,
+      "row_index": 646,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.62 < 0.7 (5 Viet words / 8 Han chars).",
-      "han": "乃可以顯白而不污",
-      "viet": "mới hiền nhiên không nho"
+      "han": "乃可以顯白而不污。",
+      "viet": "mới hiển nhiên không nhơ."
     },
     {
-      "row_index": 673,
+      "row_index": 671,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.43 < 0.7 (3 Viet words / 7 Han chars).",
@@ -606,7 +623,7 @@
       "viet": "Ta ngắm xem:"
     },
     {
-      "row_index": 727,
+      "row_index": 725,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.62 < 0.7 (5 Viet words / 8 Han chars).",
@@ -614,7 +631,7 @@
       "viet": "nều may mà thành-công"
     },
     {
-      "row_index": 754,
+      "row_index": 752,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.62 < 0.7 (5 Viet words / 8 Han chars).",
@@ -622,7 +639,7 @@
       "viet": "Mộ-dung Thùy. Thùy tâu"
     },
     {
-      "row_index": 815,
+      "row_index": 813,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.60 < 0.7 (6 Viet words / 10 Han chars).",
@@ -630,7 +647,7 @@
       "viet": "mà dùng thì làm hỏng việc"
     },
     {
-      "row_index": 823,
+      "row_index": 820,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.60 < 0.7 (6 Viet words / 10 Han chars).",
@@ -638,7 +655,7 @@
       "viet": "mỗi khi nói chuyện với Quát"
     },
     {
-      "row_index": 848,
+      "row_index": 845,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.56 < 0.7 (5 Viet words / 9 Han chars).",
@@ -646,7 +663,7 @@
       "viet": "sau diệt được kinh-sở."
     },
     {
-      "row_index": 854,
+      "row_index": 851,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.64 < 0.7 (7 Viet words / 11 Han chars).",
@@ -654,7 +671,7 @@
       "viet": "nghc lời không dùng được mà bỏ"
     },
     {
-      "row_index": 861,
+      "row_index": 858,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.55 < 0.7 (6 Viet words / 11 Han chars).",
@@ -662,7 +679,7 @@
       "viet": "cũng vì vua ham công-danh"
     },
     {
-      "row_index": 883,
+      "row_index": 880,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.67 < 0.7 (6 Viet words / 9 Han chars).",
@@ -670,7 +687,7 @@
       "viet": "Còn bệnh nào to hơn nữ"
     },
     {
-      "row_index": 1183,
+      "row_index": 1179,
       "category": "OMISSION",
       "severity": "warning",
       "reason": "Length ratio 0.62 < 0.7 (5 Viet words / 8 Han chars).",
@@ -692,24 +709,243 @@
       263,
       288,
       376,
-      435,
-      518,
-      539,
-      594,
-      667,
-      713,
-      886,
-      917,
-      961,
-      982,
-      997,
-      1048,
-      1189
+      434,
+      517,
+      537,
+      592,
+      665,
+      711,
+      883,
+      913,
+      957,
+      978,
+      993,
+      1044,
+      1185
     ],
-    "body_rows": 1234,
-    "body_rows_without_structural_errors": 1234,
-    "body_rows_with_translation": 1226,
-    "body_rows_flagged_by_qa": 39,
-    "body_qa_flag_rate": 0.031605
+    "body_rows": 1230,
+    "body_rows_without_structural_errors": 1230,
+    "body_rows_with_translation": 1223,
+    "body_rows_flagged_by_qa": 40,
+    "body_qa_flag_rate": 0.03252,
+    "print_review_spans": 18,
+    "print_review_rows": 101,
+    "print_review_net_rows": -4
+  },
+  "phonetic_review": {
+    "body_candidate_count": 32,
+    "tsv_lines": [
+      21,
+      29,
+      290,
+      316,
+      318,
+      319,
+      338,
+      343,
+      348,
+      355,
+      379,
+      388,
+      425,
+      456,
+      461,
+      477,
+      481,
+      483,
+      488,
+      491,
+      502,
+      510,
+      538,
+      555,
+      557,
+      563,
+      569,
+      659,
+      683,
+      714,
+      781,
+      1226
+    ]
+  },
+  "source_review": {
+    "status": "partial",
+    "transcribed_body_tsv_lines": [
+      61,
+      62,
+      63,
+      64,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220,
+      221,
+      223,
+      224,
+      237,
+      238,
+      239,
+      240,
+      241,
+      242,
+      243,
+      298,
+      301,
+      302,
+      335,
+      336,
+      337,
+      408,
+      409,
+      410,
+      411,
+      412,
+      413,
+      414,
+      518,
+      519,
+      520,
+      521,
+      522,
+      523,
+      524,
+      525,
+      526,
+      527,
+      528,
+      529,
+      530,
+      531,
+      532,
+      533,
+      534,
+      535,
+      576,
+      577,
+      578,
+      579,
+      580,
+      581,
+      623,
+      624,
+      625,
+      639,
+      640,
+      641,
+      642,
+      643,
+      644,
+      645,
+      646,
+      647,
+      648,
+      732,
+      733,
+      734,
+      735,
+      736,
+      737,
+      755,
+      756,
+      757,
+      758,
+      759,
+      760,
+      761,
+      762,
+      763,
+      818,
+      819,
+      897,
+      898,
+      899,
+      1018,
+      1019,
+      1020
+    ],
+    "full_corpus_error_rate": null,
+    "priority_body_tsv_lines": [
+      21,
+      27,
+      29,
+      56,
+      120,
+      160,
+      176,
+      183,
+      229,
+      254,
+      290,
+      305,
+      316,
+      318,
+      319,
+      338,
+      343,
+      348,
+      355,
+      378,
+      379,
+      384,
+      388,
+      418,
+      425,
+      426,
+      429,
+      430,
+      456,
+      461,
+      469,
+      477,
+      481,
+      483,
+      488,
+      491,
+      502,
+      510,
+      522,
+      538,
+      554,
+      555,
+      557,
+      563,
+      569,
+      598,
+      599,
+      606,
+      622,
+      626,
+      630,
+      636,
+      643,
+      645,
+      647,
+      659,
+      672,
+      683,
+      714,
+      726,
+      753,
+      781,
+      814,
+      821,
+      846,
+      852,
+      859,
+      881,
+      1180,
+      1226
+    ]
   }
 }

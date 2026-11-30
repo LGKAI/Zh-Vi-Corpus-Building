@@ -580,7 +580,7 @@ def write_book_readme(
 
 * **Tổng số dòng dóng hàng (4 cột `Hán - Dịch âm - Dịch nghĩa - Dịch thơ`):** `{qa_report['total_pairs']}`
 * **Số cặp hợp lệ:** `{qa_report['valid_pairs']}`
-* **Tỷ lệ lỗi QA:** `{qa_report['error_rate'] * 100:.2f}%` (Đạt chuẩn nghiệm thu $\\le 30\\%$)
+* **Tỷ lệ dòng có cờ QA tự động:** `{qa_report['error_rate'] * 100:.2f}%`
 * **Độ bao phủ Hán tự trung bình:** `{coverage_report['avg_han_coverage_pct']:.1f}%`
 * **Điểm tin cậy dóng hàng trung bình:** `{coverage_report['avg_confidence']:.2f} / 1.00`
 
@@ -740,11 +740,11 @@ def run_pipeline(
                 "Tổng số cặp câu": qa_report["total_pairs"],
                 "Số cặp hợp lệ": qa_report["valid_pairs"],
                 "Số cặp lỗi": qa_report["error_pairs"],
-                "Tỷ lệ lỗi": f"{qa_report['error_rate'] * 100:.2f}%",
+                "Tỷ lệ dòng có cờ QA tự động": f"{qa_report['error_rate'] * 100:.2f}%",
                 "Độ phủ từ vựng chữ Hán": f"{coverage_report['avg_han_coverage_pct']:.1f}%",
                 "Điểm tin cậy trung bình": f"{coverage_report['avg_confidence']:.2f}",
                 "Đạt ngưỡng <= 20%": qa_report["passes_target_20pct"],
-                "Đạt ngưỡng nghiệm thu <= 30%": qa_report["passes_threshold_30pct"],
+                "Tỷ lệ cờ QA không quá 30%": qa_report["passes_threshold_30pct"],
             },
         )
         qa_json_path.write_text(

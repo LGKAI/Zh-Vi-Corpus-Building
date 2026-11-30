@@ -253,7 +253,7 @@ def save_and_reexport_corpus(
             "Mã tác phẩm": work_code,
             "Tổng số cặp câu": len(rows),
             "Số cặp hợp lệ": qa_report["valid_checked_pairs"],
-            "Tỷ lệ lỗi QA": f"{qa_report['error_rate'] * 100:.2f}%",
+            "Tỷ lệ dòng có cờ QA tự động": f"{qa_report['error_rate'] * 100:.2f}%",
             "Độ bao phủ Hán tự": f"{word_coverage['avg_han_coverage_pct']:.2f}%",
             "Điểm tin cậy liên kết": f"{word_coverage['avg_confidence']:.4f}",
         },

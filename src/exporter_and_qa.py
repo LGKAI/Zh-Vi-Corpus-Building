@@ -311,6 +311,7 @@ def validate_pairs(pairs: list[tuple[str, ...]]) -> dict[str, Any]:
         "error_pairs": num_error_pairs,
         "num_error_pairs": num_error_pairs,
         "clean_pairs": total_pairs - num_error_pairs,
+        "metric_scope": "automatic_rule_flags",
         "error_rate": round(error_rate, 6),
         "passes_acceptance_threshold": passes_acceptance,
         "passes_threshold_30pct": passes_acceptance,

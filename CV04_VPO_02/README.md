@@ -40,21 +40,25 @@ Phụ lục 3 mang tên *Ảnh chụp một số văn bản từ Việt Nam (Ngu
 
 | Chỉ số | Số lượng |
 | --- | ---: |
-| Cặp nội dung, không tính tiêu đề | **1.995** |
+| Cặp nội dung, không tính tiêu đề | **2.006** |
 | Dòng tiêu đề bài | 175 |
-| Tổng dòng trong TSV và dữ liệu Excel | 2.170 |
-| Dòng Hán trong han.txt, gồm tiêu đề | 2.170 |
-| Dòng Việt trong viet.txt, gồm tiêu đề | 2.170 |
-| Cặp nội dung có dịch nghĩa hoặc dịch thơ | 1.995 |
-| Dòng nội dung có cờ QA tự động | 66/1.995 (3,31%) |
+| Tổng dòng trong TSV và dữ liệu Excel | 2.181 |
+| Dòng Hán trong han.txt, gồm tiêu đề | 2.181 |
+| Dòng Việt trong viet.txt, gồm tiêu đề | 2.181 |
+| Cặp nội dung có dịch nghĩa hoặc dịch thơ | 2.006 |
+| Dòng nội dung có cờ QA tự động | 57/2.006 (2,84%) |
 
-Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Hai tệp sạch khớp từng dòng với TSV. `viet.txt` ưu tiên dịch nghĩa, rồi dịch thơ, rồi dịch âm theo từng dòng. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 97/2.170 (4,47%) dòng được gắn cờ tự động.
+Bảng TSV và sheet `DONG_HANG` trong Excel khớp từng ô. Hai tệp sạch khớp từng dòng với TSV. `viet.txt` ưu tiên dịch nghĩa, rồi dịch thơ, rồi dịch âm theo từng dòng. Tệp `qa_report.json` ghi **0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích**. Tính cả tiêu đề, có 87/2.181 (3,99%) dòng được gắn cờ tự động.
 
 ## 3. Phương pháp dóng hàng
 
 ### 3.1. Công cụ, mô hình và dữ liệu
 
-**Đầu vào và công cụ.** PyMuPDF kết xuất PDF thành ảnh PNG 300 DPI. OpenCV/Pillow xử lý ảnh và vùng đọc trước khi nhận dạng. PaddleOCR với cấu hình `chinese_cht` đọc chữ Hán phồn thể. VietOCR với mô hình `vgg_transformer` đọc phiên âm Quốc ngữ và các bản dịch tiếng Việt. Hai mô hình được chọn theo hệ chữ của từng vùng. JSON OCR theo trang lưu văn bản và tọa độ hộp chữ để phục vụ dóng và rà soát.
+**Đầu vào.** Ảnh từ bản PDF scan và JSON OCR có văn bản, tọa độ hộp chữ theo từng trang.
+
+- **PyMuPDF** xuất ảnh PNG ở 300 DPI theo số trang PDF. **OpenCV và Pillow** hỗ trợ xử lý ảnh và vùng đọc.
+- **PaddleOCR** (`chinese_cht`) đọc chữ Hán phồn thể. **VietOCR** (`vgg_transformer`) đọc phiên âm Quốc ngữ và bản dịch tiếng Việt. Hai mô hình được chọn theo hệ chữ của từng vùng.
+- **Python** làm sạch, tách tác phẩm, dóng hàng và xuất dữ liệu đồng bộ.
 
 **Đầu ra.** Mã Python làm sạch và dóng từ JSON OCR đã lưu. Bảng kết quả có bốn cột theo thứ tự Hán, Dịch âm, Dịch nghĩa và Dịch thơ, với dòng tiêu đề đặt trước từng bài. TSV dùng UTF-8, không có hàng tên cột. Excel OpenXML có hai sheet `DONG_HANG` và `THONG_KE`. Văn bản sạch gồm hai tệp UTF-8 NFC, mỗi tệp một ngôn ngữ và cùng thứ tự với TSV.
 
@@ -67,9 +71,15 @@ Các bản của một bài từ thường nằm ở các khối nối tiếp qu
 
 ### 3.3. Kiểm chứng, rủi ro và phương án dự phòng
 
-Chạy kiểm tra bốn cột, so từng ô giữa TSV và Excel, rồi so từng dòng của hai tệp sạch với TSV. Báo cáo QA đánh dấu các dấu hiệu như lệch độ dài hoặc số đếm. Các cờ dùng để chọn dòng đối chiếu, còn đánh giá sai nghĩa cần đọc cả hai vế trên mẫu đối chiếu với bản in.
+Chạy kiểm tra bốn cột, so từng ô giữa TSV và Excel, rồi so từng dòng của hai tệp sạch với TSV. Báo cáo QA đánh dấu các dấu hiệu như lệch độ dài hoặc số đếm. Các cờ dùng để chọn dòng đối chiếu, còn đánh giá sai nghĩa cần đọc các vế tương ứng trên bản in.
 
 OCR có thể trộn tiêu đề, chú thích hoặc hai bài cùng điệu. Rà theo ranh giới bài và ảnh gốc, nhất là ở nơi chuyển trang. Với các bài tàn khuyết, dóng phần còn đủ căn cứ và giữ dấu khuyết của nguồn. Giữ ô trống khi bản in thiếu bản tương ứng. Dùng `[MASK]` cho chữ Hán không đọc được.
+
+Ở *Nhớ xuân* và *Xuân hết*, tách lại nguyên văn, phiên âm, dịch nghĩa và dịch theo nguyên điệu theo bản in để xử lý cột bị lệch. Với phần tản văn, bỏ đoạn chú thích chen vào phần dịch. Chẳng hạn, đoạn cuối *Lời tự tựa tập Cổ Duệ từ* được kiểm tra trên cả các trang chứa chú giải và trang tiếp theo.
+
+Lượt đối soát bản in dựng lại **210 dòng nội dung trong 20 cụm**. Tệp `qa_report.json` đánh dấu 69 dòng thân bài cần rà âm đọc Hán–Việt. Tệp QA ghi số dòng TSV của các cụm đã hiệu đính và các dòng cần ưu tiên rà.
+
+Vòng này dóng lại các bài *Núi Khánh Bằng giăng màn* (PDF 237–239), bài đáp Phúc Tổng đốc (306–310), bài chúc thọ bà ngoại (336–339) và *Tiễn xuân ở Bắc thành* (361–364), đồng thời sửa các đoạn ở PDF 422–424 và 525–526. Các bản dịch theo nguyên điệu được trả về cột Dịch thơ.
 
 ## 4. Cấu trúc thư mục
 

@@ -2,7 +2,7 @@
 
 Báo cáo rà soát cuốn *Thể loại từ Việt Nam thời trung đại* (`VPO_02`, `645` trang PDF) gửi chị **Lưu Như**.
 
-## 1. Các Bài Từ Khuyết Bản Gốc Trong Phần Ba (`PDF 134..547`)
+## 1. Các bài từ khuyết bản gốc trong Phần Ba
 
 ### 1.1. Khuyết hoàn toàn chữ Hán/Nôm (`04` bài — đã loại khỏi dóng hàng)
 4 bài từ chữ Nôm của **Phạm Thái** (trích *Sơ kính tân trang*, `A.1390`/`AB.275`) tại **trang sách `371–373` (`PDF 378–380`)** chỉ in phiên âm Quốc ngữ, không có chữ gốc & Dịch nghĩa:
@@ -20,6 +20,8 @@ Báo cáo rà soát cuốn *Thể loại từ Việt Nam thời trung đại* (`
 
 ## 2. Thống Kê Phụ Lục 3 — Các Quyển Chỉ Có Ảnh Chữ Hán (`PDF 552–604`)
 
+Phụ lục 3 của sách mang tên *Ảnh chụp một số văn bản từ Việt Nam (Nguyên bản chữ Hán)*. Phần ảnh nằm ngoài phạm vi OCR và dóng hàng. Các bài có bản dịch được tính tại phần tuyển dịch của sách.
+
 | STT | Quyển / Tác giả | Nguồn | Trang sách / PDF | Đã dịch ở Phần Ba | Chỉ có chữ Hán |
 | :-: | :--- | :--- | :-: | :--- | :--- |
 | 1 | *Thạc Đình di cảo* — Nguyễn Huy Oánh | `A.3135` | `547–556` / `554–563` | `9/9` bài từ | `0` bài từ |
@@ -29,6 +31,6 @@ Báo cáo rà soát cuốn *Thể loại từ Việt Nam thời trung đại* (`
 
 ## 3. Kết quả VPO_02
 
-Bộ VPO_02 có 414 trang OCR và 408 trang đầu vào dóng hàng. Tổng 2.170 dòng gồm 175 tiêu đề và 1.995 cặp nội dung. Bảng Phụ lục 3 ở trên ghi phạm vi các ảnh đã kiểm kê.
+Bộ VPO_02 có 414 trang OCR và 408 trang đầu vào dóng hàng. Tổng 2.181 dòng gồm 175 tiêu đề và 2.006 cặp nội dung. Bảng Phụ lục 3 ở trên ghi phạm vi các ảnh đã kiểm kê.
 
 [Kết quả tự kiểm tra VPO_02](../CV04_VPO_02/README.md) · [Tổng số liệu CV04](../README.md)

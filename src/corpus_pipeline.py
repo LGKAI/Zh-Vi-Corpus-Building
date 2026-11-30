@@ -41,6 +41,7 @@ from src.phonetic_verifier import (
     tokenize_phien_am,
     verify_han_phien_am_pair,
 )
+from src.print_review import apply_print_reviews, find_phonetic_review_candidates
 from src.text_cleaner import (
     clean_han_text,
     clean_viet_text,
@@ -247,6 +248,35 @@ def _extract_box_y_center(item: Dict[str, Any]) -> float:
     return 0.0
 
 
+def _recover_interlinear_reading(han: str, reading: str, gloss: str) -> tuple[str, str]:
+    """Move a wrapped reading out of the gloss only when its syllables match."""
+    if not reading or not gloss or "[MASK]" in han:
+        return reading, gloss
+    known = CORE_HAN_VIET_DICT
+    check = verify_han_phien_am_pair(han, reading, custom_dict=known)
+    missing = check["char_count"] - check["syllable_count"]
+    if not 2 <= missing <= 8:
+        return reading, gloss
+
+    words = list(re.finditer(r"[^\W\d_]+", gloss, flags=re.UNICODE))
+    if len(words) < missing + 3:
+        return reading, gloss
+    end = words[missing].start()
+    prefix = gloss[:end].strip()
+    if not prefix.endswith((".", ";", "!", "?")):
+        return reading, gloss
+
+    candidate = f"{reading.rstrip(',.!?;:')}, {prefix}"
+    corrected = verify_han_phien_am_pair(han, candidate, custom_dict=known)
+    if (
+        corrected["length_match"]
+        and len(corrected["phonetic_mismatches"]) == len(check["phonetic_mismatches"])
+        and sum(ch in known for ch in re.findall(r"[\u3400-\u9fff]", han)[-missing:]) >= 2
+    ):
+        return candidate, gloss[end:]
+    return reading, gloss
+
+
 def _align_hvtt_from_ocr(
     pages: List[Dict[str, Any]],
     stats_out: Optional[Dict[str, Any]] = None,
@@ -358,10 +388,12 @@ def _align_hvtt_from_ocr(
         for h_raw, pa_raw, dn_raw in zip(raw_han_list, raw_pa_list, raw_dn_list):
             corrected_han, _ = correct_han_line_with_phien_am(h_raw, pa_raw)
             if pa_raw:
-                phonetic_checks.append(verify_han_phien_am_pair(corrected_han, pa_raw))
                 punct_han = project_punctuation_from_phien_am(corrected_han, pa_raw)
             else:
                 punct_han = clean_han_text(corrected_han)
+            pa_raw, dn_raw = _recover_interlinear_reading(punct_han, pa_raw, dn_raw)
+            if pa_raw:
+                phonetic_checks.append(verify_han_phien_am_pair(corrected_han, pa_raw))
 
             page_rows.append({
                 "han": punct_han,
@@ -1469,6 +1501,8 @@ def _write_book_deliverables(
     phonetic_checks: List[Dict[str, Any]],
     workspace_root: Path,
     title_indices: Sequence[int] = (),
+    print_reviews: Sequence[Dict[str, Any]] = (),
+    reviewed_body_indices: Sequence[int] = (),
 ) -> Dict[str, Any]:
     """Write `03_text_sach` and `04_dong_hang` files and verify TSV == XLSX."""
     code = book_cfg.get("work_code") or book_cfg.get("code") or BOOK_DELIVERABLE_DIRS[book_key]
@@ -1504,7 +1538,12 @@ def _write_book_deliverables(
     title_index_set = set(title_indices)
     body_rows = [row for index, row in enumerate(pairs) if index not in title_index_set]
     body_issues = [issue for issue in qa_report["issues"] if issue["row_index"] not in title_index_set]
-    flagged_body_rows = len({issue["row_index"] for issue in body_issues})
+    flagged_body_indices = {issue["row_index"] for issue in body_issues}
+    flagged_body_rows = len(flagged_body_indices)
+    phonetic_candidates = (
+        find_phonetic_review_candidates(pairs, title_indices)
+        if pairs and all(len(row) == 4 for row in pairs) else []
+    )
     structure_errors = len({issue["row_index"] for issue in body_issues if issue["severity"] == "error"})
     section_stats = {
         "title_tsv_lines": [index + 1 for index in title_indices],
@@ -1513,8 +1552,26 @@ def _write_book_deliverables(
         "body_rows_with_translation": sum(bool(row[2].strip() or row[3].strip()) for row in body_rows),
         "body_rows_flagged_by_qa": flagged_body_rows,
         "body_qa_flag_rate": round(flagged_body_rows / len(body_rows), 6) if body_rows else 0.0,
+        "print_review_spans": len(print_reviews),
+        "print_review_rows": len(reviewed_body_indices),
+        "print_review_net_rows": sum(
+            len(review["rows"]) - len(review.get("replacement_titles", [])) - len(review["expected_han"])
+            + len(review.get("expected_titles", []))
+            for review in print_reviews
+        ),
     }
     qa_report["section_stats"] = section_stats
+    qa_report["phonetic_review"] = {
+        "body_candidate_count": len(phonetic_candidates),
+        "tsv_lines": phonetic_candidates,
+    }
+    priority_lines = sorted({i + 1 for i in flagged_body_indices}.union(phonetic_candidates))
+    qa_report["source_review"] = {
+        "status": "partial" if reviewed_body_indices else "not_recorded",
+        "transcribed_body_tsv_lines": [i + 1 for i in reviewed_body_indices],
+        "full_corpus_error_rate": None,
+        "priority_body_tsv_lines": priority_lines,
+    }
     word_cov = batch_evaluate_word_coverage(pairs) if pairs else {}
 
     tsv_path = align_dir / f"{code}_parallel.tsv"
@@ -1589,6 +1646,11 @@ def run_corpus_from_ocr(
     default_keys = [k for k in ("VPO_01", "VPO_02", "VPO_03", "HVTT", "TVLT2", "TLTVN") if k in books_cfg]
     target_books = [book_filter] if book_filter else default_keys
     summary: Dict[str, Any] = {"books": {}, "source_mode": "ocr_json"}
+    print_review_file = manifest.get("print_review_file")
+    print_reviews_by_book = (
+        json.loads((manifest_path.parent / print_review_file).read_text(encoding="utf-8"))
+        if print_review_file and not pilot_only else {}
+    )
 
     for book_key in target_books:
         if book_key not in books_cfg:
@@ -1652,13 +1714,29 @@ def run_corpus_from_ocr(
                 reviewed_works=reviewed_works,
             )
 
+        title_indices = align_stats.get("title_indices", ())
+        available_pages = {page["page_num"] for page in pages}
+        print_reviews = [
+            review for review in print_reviews_by_book.get(book_key, [])
+            if not is_mock_run and available_pages.issuperset(
+                review.get("ocr_pages", review["pdf_pages"])
+            )
+        ]
+        reviewed_body_indices: List[int] = []
+        if print_reviews:
+            pairs, title_indices = apply_print_reviews(
+                pairs, title_indices, print_reviews, reviewed_body_indices=reviewed_body_indices
+            )
+
         book_summary = _write_book_deliverables(
             book_key=book_key,
             book_cfg=cfg,
             pairs=pairs,
             phonetic_checks=phonetic_checks,
             workspace_root=workspace_root,
-            title_indices=align_stats.get("title_indices", ()),
+            title_indices=title_indices,
+            print_reviews=print_reviews,
+            reviewed_body_indices=reviewed_body_indices,
         )
         book_summary["ocr_pages_loaded"] = len(pages)
         book_summary["ocr_mode"] = "mock" if is_mock_run else "kaggle_gpu"

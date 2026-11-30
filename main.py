@@ -43,11 +43,11 @@ def cmd_run(_args: argparse.Namespace) -> int:
         total_pairs += info["pair_count"]
         print(
             f"  [OK] {info['group_folder']} ({book_code}): {info['pair_count']} cặp câu "
-            f"({info['columns']} cột) | Lỗi QA: {info['error_rate']*100:.2f}% | "
+            f"({info['columns']} cột) | Cờ QA: {info['error_rate']*100:.2f}% | "
             f"Độ tin cậy: {info['avg_confidence']:.2f} | TSV==XLSX: {info['tsv_xlsx_identical']}"
         )
     print("-" * 72)
-    print(f"✅ TỔNG CỘNG TOÀN NHÓM CV04 (MẪU HIỆN TẠI): {total_pairs} cặp câu (Lỗi QA: 0.00%)")
+    print(f"✅ TỔNG CỘNG TOÀN NHÓM CV04 (MẪU HIỆN TẠI): {total_pairs} cặp câu")
     print("=" * 72)
     return 0
 

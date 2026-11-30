@@ -27,7 +27,11 @@ from src.aligner import (
     align_phien_am_to_han_chunks,
     align_work_sentences,
 )
-from src.corpus_pipeline import _align_sequential_book_from_ocr, run_corpus_from_ocr
+from src.corpus_pipeline import (
+    _align_sequential_book_from_ocr,
+    _recover_interlinear_reading,
+    run_corpus_from_ocr,
+)
 from src.exporter_and_qa import (
     export_tsv,
     export_xlsx_zero_dep,
@@ -47,11 +51,64 @@ from src.phonetic_verifier import (
     verify_han_phien_am_pair,
 )
 from src.pipeline_runner import run_pipeline
+from src.print_review import apply_print_reviews, find_phonetic_review_candidates
 from src.text_cleaner import clean_han_text, clean_viet_text
 from src.work_segmenter import WorkRecord, segment_book_works
 
 
 class TestCV04PipelineSuite(unittest.TestCase):
+    def test_print_reviews_match_body_span_and_update_title_indices(self) -> None:
+        first_title = ("甲", "Giáp", "", "")
+        second_title = ("乙", "Ất", "", "")
+        old = ("春花秋月", "Xuân hoa", "Hoa xuân, trăng thu", "")
+        rows = [first_title, old, second_title, old]
+        # The following Hán line disambiguates the first occurrence.
+        rows.insert(2, ("青山綠水", "Thanh sơn lục thủy", "", ""))
+        reviewed = {
+            "work": "Bài Giáp",
+            "expected_han": ["春花秋月", "青山綠水"],
+            "rows": [
+                ["春花", "Xuân hoa", "Hoa xuân", ""],
+                ["秋月", "Thu nguyệt", "Trăng thu", ""],
+                ["青山綠水", "Thanh sơn lục thủy", "", ""],
+            ],
+        }
+        corrected, titles = apply_print_reviews(rows, [0, 3], [reviewed])
+        self.assertEqual(titles, [0, 4])
+        self.assertEqual(corrected[4:], [second_title, old])
+        with self.assertRaisesRegex(ValueError, "found 2"):
+            apply_print_reviews(rows, [0, 3], [{**reviewed, "expected_han": [old[0]]}])
+
+        restored_work = {
+            "work": "Tách bài Ất",
+            "expected_han": ["乙", "春花秋月"],
+            "expected_titles": [0],
+            "replacement_titles": [0, 2],
+            "rows": [second_title, old, ["丙", "Bính", "", ""], old],
+        }
+        reviewed_indices: list[int] = []
+        corrected, titles = apply_print_reviews(
+            rows, [0, 3], [reviewed, restored_work], reviewed_body_indices=reviewed_indices
+        )
+        self.assertEqual(titles, [0, 4, 6])
+        self.assertEqual(reviewed_indices, [1, 2, 3, 5, 7])
+        self.assertEqual(corrected[6], ("丙", "Bính", "", ""))
+        with self.assertRaisesRegex(ValueError, "Invalid title positions"):
+            apply_print_reviews(rows, [0, 3], [{**restored_work, "replacement_titles": [0, 4]}])
+        with self.assertRaisesRegex(ValueError, "found 0"):
+            apply_print_reviews(rows, [0, 3], [{**restored_work, "expected_titles": [1]}])
+
+        shifted = ("春花秋月", "Thanh sơn lục thủy thất bát cửu", "Hoa xuân, trăng thu", "")
+        self.assertEqual(find_phonetic_review_candidates([shifted, shifted], [0]), [2])
+        self.assertEqual(
+            _recover_interlinear_reading("春花秋月", "Xuân hoa", "Thu nguyệt. Hoa xuân và trăng thu."),
+            ("Xuân hoa, Thu nguyệt.", "Hoa xuân và trăng thu."),
+        )
+        self.assertEqual(
+            _recover_interlinear_reading("春花秋月", "Xuân hoa", "Tên người. Hoa xuân và trăng thu."),
+            ("Xuân hoa", "Tên người. Hoa xuân và trăng thu."),
+        )
+
     def test_reviewed_poems_replace_merged_ocr_and_keep_separate_titles(self) -> None:
         path = ROOT_DIR / "config" / "vpo03_reviewed_works.json"
         reviewed = json.loads(path.read_text(encoding="utf-8"))

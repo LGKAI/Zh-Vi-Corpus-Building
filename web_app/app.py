@@ -88,6 +88,7 @@ def run_headless_check() -> Dict[str, Any]:
             "row_count": len(rows),
             "is_valid": bool(identical and report["is_valid"] and all(len(row) == 4 for row in rows)),
             "tsv_xlsx_identical": identical,
+            "metric_scope": report["metric_scope"],
             "error_rate": report["error_rate"],
             "avg_confidence": coverage["avg_confidence"],
             "avg_han_coverage_pct": coverage["avg_han_coverage_pct"],
@@ -240,14 +241,14 @@ def run_streamlit_app() -> None:
     with col1:
         st.metric("Tổng số cặp câu", f"{len(rows):,}")
     with col2:
-        st.metric("Số cặp hợp lệ", f"{qa_report['valid_pairs']:,}")
+        st.metric("Dòng đủ hai vế", f"{qa_report['valid_pairs']:,}")
     with col3:
         error_pct = qa_report["error_rate"] * 100
-        st.metric("Tỷ lệ lỗi QA", f"{error_pct:.2f}%", delta="Chuẩn <= 30%")
+        st.metric("Dòng có cờ QA", f"{error_pct:.2f}%", help="Cờ tự động theo quy tắc. Kiểm tra lỗi nội dung bằng cách đọc bản in.")
     with col4:
         st.metric("Bao phủ Hán tự", f"{coverage_report['avg_han_coverage_pct']:.1f}%")
     with col5:
-        st.metric("Điểm tin cậy (SOTA)", f"{coverage_report['avg_confidence']:.2f}/1.0")
+        st.metric("Điểm tin cậy liên kết", f"{coverage_report['avg_confidence']:.2f}/1.0")
 
     st.divider()
 
@@ -372,7 +373,7 @@ def run_streamlit_app() -> None:
                 if st.button("💾 Cập nhật Dòng Này", use_container_width=True):
                     new_rows = edit_row(rows, row_idx, updated_tuple)
                     save_res = save_and_reexport_corpus(book_choice, new_rows, ROOT_DIR)
-                    st.success(f"Đã cập nhật dòng {row_idx + 1} và tái xuất bản! (Lỗi: {save_res['error_rate']*100:.2f}%)")
+                    st.success(f"Đã cập nhật dòng {row_idx + 1} và xuất lại bảng. Tỷ lệ dòng có cờ QA: {save_res['error_rate']*100:.2f}%.")
                     st.rerun() if hasattr(st, "rerun") else None
 
             with b_col2:
