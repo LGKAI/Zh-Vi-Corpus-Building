@@ -63,11 +63,11 @@ VPO\_03 & \textit{Thơ văn Lý--Trần}, Tập II, Quyển Thượng, Nguyễn 
 
 {\small * Số trang OCR được nạp vào bước dóng hàng. Phạm vi PDF là khoảng bao ngoài, có các trang loại trừ nêu dưới đây.\par}
 
-\textbf{VPO\_01.} Trang chẵn chủ yếu in nguyên văn, phiên âm và dịch nghĩa. Trang lẻ đối diện thường in dịch thơ hoặc tiêu đề. Bỏ bìa, lời nói đầu (PDF 1--6) và mục lục (382--386). Giữ ô dịch nghĩa trống ở những bài chỉ có các bản khác, như \textit{Thạch Hào lại} và \textit{Thu dạ hoài ngâm}.
+\textbf{VPO\_01.} Bỏ bìa, lời nói đầu (PDF 1--6) và mục lục (382--386). Ở phần nội dung, nguyên văn, phiên âm và nghĩa thường nằm ở trang chẵn, thơ dịch ở trang lẻ đối diện. Phiên âm xuống dòng dễ lẫn vào cột nghĩa, còn số dòng thơ dịch có thể khác số dòng Hán. Giữ ô nghĩa trống khi bản in không có, như ở \textit{Thạch Hào lại} (PDF 100) và \textit{Thu dạ hoài ngâm} (367--381).
 
-\textbf{VPO\_02.} Lớp text PDF thiếu chữ Hán nên dùng OCR. Phần Một và Phần Hai nằm ngoài phạm vi OCR. Trong 414 trang OCR, bỏ PDF 378--380 do bốn bài Nôm của Phạm Thái chỉ có phiên âm và PDF 545--547 do là bảng tra của Phụ lục 2. Ba trường hợp khuyết một phần gồm \textit{Tây giang nguyệt} (138--140), \textit{Quế chi hương} (221--225) và \textit{Hành hương tử} (303--304). Nhóm dóng phần còn trong nguồn và ghi \texttt{[MASK]} cho chữ khuyết đã nhận diện.
+\textbf{VPO\_02.} Lớp chữ PDF nhận sai chữ Hán. Phần tuyển dịch loại PDF 378--380 (bốn bài chỉ có phiên âm) và 545--547 (bảng tra). \textit{Tây giang nguyệt} (138--140) khuyết bốn câu cuối, \textit{Quế chi hương} (221--225) khuyết một chữ, \textit{Hành hương tử} (303--304) mất tám câu cuối. Dóng phần còn lại và ghi \texttt{[MASK]} ở vị trí một chữ khuyết. Phụ lục ảnh chữ Hán (552--604) dùng để kiểm kê.
 
-\textbf{VPO\_03.} Lượt OCR bỏ trang trắng PDF 25 và các khoảng PDF 493--525, 688--703. PDF 493--495 còn phiên âm và bản dịch cuối bài \textit{Thầy trò hỏi đáp}, được khôi phục từ bản in trước phần Nôm. Khi dóng hàng, loại thêm khảo đính ở PDF 323--324 và phần chú thích Nôm ở PDF 526--535, 704--714. Bài \textit{Phiến minh} (PDF 861) được giữ. Bản dịch nghĩa \textit{Thiền tông chỉ nam tự} do chị Lưu Như cung cấp để bổ sung cho phần dịch bị thiếu tại PDF 25.
+\textbf{VPO\_03.} PDF 25 trắng, dùng bản dịch nghĩa bổ sung của \textit{Thiền tông chỉ nam tự}. Trang hai cột có chữ Hán viết tay, dễ bỏ sót hoặc đọc lẫn cột. Lượt OCR bỏ PDF 493--525 và 688--703. Nhóm đọc trực tiếp PDF 493--495 để khôi phục cuối bài \textit{Thầy trò hỏi đáp}. Khi dóng hàng, loại khảo đính (323--324) và chú thích Nôm (526--535, 704--714). Giữ \textit{Phiến minh} ở PDF 861.
 
 \newpage
 \setlength{\parskip}{0.5em}
@@ -82,10 +82,10 @@ VPO\_03 & \textit{Thơ văn Lý--Trần}, Tập II, Quyển Thượng, Nguyễn 
 \section{Quy trình thực hiện}
 \subsection{Các bước chính}
 \begin{enumerate}
-  \item \textbf{Trích ảnh và nhận dạng.} Gán ảnh theo số trang PDF, lưu chữ nhận dạng và hộp tọa độ vào JSON. Sắp xếp hộp theo bố cục trang đối diện ở VPO\_01, theo khối phiên âm và dịch ở VPO\_02, và theo dạng cột song song hoặc khối nối tiếp ở VPO\_03.
-  \item \textbf{Phân đoạn và làm sạch.} Xác định ranh giới bài, bỏ đầu trang, chân trang, ghi chú và vùng OCR lặp. Giữ tiêu đề riêng trước nội dung và chuẩn hóa Unicode NFC. Dùng từ điển âm Hán--Việt và nhóm chữ gần nét để rà OCR. Khôi phục phiên âm xuống dòng nếu phần đầu ô dịch nghĩa khớp âm đọc.
-  \item \textbf{Dóng hàng.} Với thơ, dùng thứ tự dòng và đối chiếu ngữ âm để ghép nguyên văn với phiên âm, dịch nghĩa và dịch thơ. Với văn xuôi, dùng quy hoạch động theo từng tác phẩm, có xét độ dài, neo từ vựng và số đếm. Cho phép ghép một với nhiều hoặc nhiều với nhiều khi bản dịch thay đổi ranh giới câu.
-  \item \textbf{Đối soát và xuất.} Đối chiếu cả cụm câu trên bản in. Bản hiệu đính lưu trang nguồn, chuỗi Hán cần khớp duy nhất và ranh giới tiêu đề khi cụm đi qua nhiều bài. Sau khi thay cụm, cập nhật vị trí các tiêu đề và xuất lại văn bản sạch, TSV và Excel.
+  \item \textbf{Trích ảnh và OCR.} PyMuPDF xuất ảnh 300 DPI theo số trang PDF. OpenCV và Pillow chuẩn bị vùng nhận dạng. PaddleOCR (\texttt{chinese\_cht}) đọc chữ Hán phồn thể. VietOCR (\texttt{vgg\_transformer}) đọc Quốc ngữ. JSON theo trang lưu văn bản và tọa độ hộp chữ.
+  \item \textbf{Phân đoạn và làm sạch.} Python dùng hộp chữ để gom bộ ba Hán--âm--nghĩa trên trang chẵn của VPO\_01, nhận các nhãn phiên âm và dịch ở VPO\_02, rồi tách các cột song song hoặc khối nối tiếp ở VPO\_03. Giữ tiêu đề từng bài, lọc ghi chú và chuẩn hóa NFC. Đối chiếu từ điển âm Hán--Việt để rà chữ gần nét và phiên âm xuống dòng.
+  \item \textbf{Dóng hàng.} VPO\_01 ghép bản thơ trang đối diện theo thứ tự, vị trí dọc và từ khóa. Với từ khúc, thơ và kệ, ghép theo từng bài dựa trên số chữ, âm đọc và thứ tự câu. Văn xuôi dùng quy hoạch động với độ dài, neo từ vựng và số đếm để ghép câu hoặc cụm câu.
+  \item \textbf{Đối soát và xuất.} Dùng ảnh gốc để sửa cả cụm bị lệch, lưu trang nguồn và kiểm tra chuỗi Hán trước khi thay. Tính lại vị trí tiêu đề, xuất văn bản sạch và đối chiếu từng ô giữa TSV và Excel.
 \end{enumerate}
 
 \subsection{Phân công bốn thành viên}
@@ -104,7 +104,6 @@ Cái Hoàng Bảo Kin & 290--381 (92) & 445--547 (103) & 648--861 (198) & 393 \\
 
 {\small Mỗi ô ghi khoảng trang PDF và số trang OCR trong ngoặc. Số trang VPO\_03 đã trừ các trang loại khi chọn đầu vào OCR. Tổng 95 trang VPO\_01 của Khoa gồm 94 trang phân công (PDF 8--101) và trang tiêu đề PDF 7 từ lượt chạy thử.\par}
 
-Tổng số dòng sau dóng hàng được thống kê chung cho cả nhóm.
 
 \newpage
 \section{Kết quả đạt được}
@@ -180,7 +179,7 @@ VPO\_03 & 4.805 & 264 & 5,49\% \\
 \bottomrule
 \end{tabularx}
 
-Ba bộ đều qua kiểm tra cấu trúc và TSV khớp từng ô với Excel. Văn bản sạch khớp bảng dóng hàng theo từng dòng. Bộ kiểm thử có 11/11 ca đạt. Hàm Levenshtein của \href{https://github.com/VongHaiYen11/SN-QN-alignment}{Lab}, dùng từ điển của nhóm, ghép được 28/28 vị trí Hán--âm trong bốn câu bài \textit{Ký Thanh-phong am tăng Đức Sơn}. Thử nghiệm giới hạn ở một bài. QA tự động gắn cờ \textbf{361/8.041 dòng (4,49\%)}. Tỷ lệ tính trên toàn bộ dòng thân bài theo các quy tắc nêu trên. Các dòng cần ưu tiên đọc lại được ghi trong báo cáo QA của từng cuốn.
+Ba bộ đều qua kiểm tra cấu trúc và TSV khớp từng ô với Excel. Văn bản sạch khớp bảng dóng hàng theo từng dòng. Bộ kiểm thử có 11/11 ca đạt. QA tự động gắn cờ \textbf{361/8.041 dòng (4,49\%)}. Tỷ lệ tính trên toàn bộ dòng thân bài theo các quy tắc nêu trên. Các dòng cần ưu tiên đọc lại được ghi trong báo cáo QA của từng cuốn.
 
 \subsection{Vấn đề thực tế và nguyên nhân}
 \begin{itemize}[leftmargin=1.6em,itemsep=0.4em]
