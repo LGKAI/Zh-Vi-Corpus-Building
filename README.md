@@ -52,16 +52,13 @@ Số dòng Hán và Việt tính cả tiêu đề. Trong 8.010 dòng nội dung,
 
 ---
 
-## 3. Quy Chuẩn Kỹ Thuật & 5 Tiêu Chí Phương Pháp (Mục 9)
+## 3. Phương pháp và quy cách dữ liệu
 
 - **Định dạng 4 cột chuẩn**: `Hán` | `Dịch âm` | `Dịch nghĩa` | `Dịch thơ`. Mỗi bài có **1 dòng tiêu đề riêng** trước thân bài; cột khuyết ở nguyên bản để `""` (như *Thu dạ hoài ngâm* thiếu `Dịch nghĩa`, văn xuôi thiếu `Dịch thơ`).
 - **Đồng bộ tệp bàn giao**: `.tsv` (UTF-8, không header, phân tách `\t`) khớp 100% với sheet `DONG_HANG` (hàng 1 là tiêu đề 4 cột) của `.xlsx` kèm sheet `THONG_KE`. `03_text_sach/{han,viet}.txt` chuẩn `UTF-8 NFC`, đồng bộ 1-1 theo dòng với `.tsv` (khi chạy `align`).
-- **5 tiêu chí phương pháp đề xuất**:
-  1. **Lý do chọn.** OCR phồn thể kết hợp OCR tiếng Việt phù hợp với hai hệ chữ. Đối chiếu phiên âm bằng Levenshtein giúp phát hiện chữ Hán nhận nhầm. Dóng theo bố cục và theo từng tác phẩm giúp giữ đúng ranh giới khi hai bản in khác cách chia dòng.
-  2. *Đầu vào / Đầu ra*: 3 PDF scan và bản dịch bổ sung VPO_03. Mỗi cuốn có ảnh, OCR thô, văn bản sạch, bảng dóng hàng và báo cáo QA.
-  3. *Kiểm chứng*: So khớp TSV, XLSX và hai tệp văn bản sạch. Các cờ tự động về độ dài, số đếm và cấu trúc giúp chọn dòng đối soát scan.
-  4. *Rủi ro & dự phòng*: Cắt header 7%, lọc đường kẻ chú thích (`VPO_02`), bù trang trắng `PDF 25` (`VPO_03`), chuẩn hóa chữ khuyết thành `[MASK]` và chỉnh sửa tay qua CAT Workbench.
-  5. *Tái lập*: Cấu hình tập trung ở `config/`, xuất `.xlsx` thuần thư viện chuẩn Python (zero-dependency), chạy lại qua `main.py`.
+PyMuPDF tách ảnh ở 300 DPI. PaddleOCR phồn thể và VietOCR nhận dạng hai hệ chữ. Quy trình dùng phiên âm để rà lỗi OCR Hán, rồi dóng theo bố cục từng cuốn. Với văn xuôi, thuật toán quy hoạch động cân nhắc độ dài, từ vựng và số đếm. Các cờ QA giúp xác định dòng cần kiểm tra trên ảnh gốc.
+
+Xem quy trình theo từng cuốn trong [VPO_01](CV04_VPO_01/README.md), [VPO_02](CV04_VPO_02/README.md) và [VPO_03](CV04_VPO_03/README.md).
 
 ---
 

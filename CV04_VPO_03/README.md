@@ -1,6 +1,6 @@
 # VPO_03 Thơ văn Lý–Trần, Tập II, Quyển Thượng
 
-## 1. Nguồn tài liệu và công cụ
+## Nguồn tài liệu và công cụ
 
 Ấn bản của **Nguyễn Huệ Chi chủ biên**. Tệp nguồn được cấp cho nhóm là `raw_data/Thơ văn Lý-Trần tập 2 - Nguyễn Huệ Chi.pdf`.
 
@@ -8,7 +8,7 @@ PDF scan 965 trang. Phạm vi bao ngoài là trang sách 19–863 (PDF 17–861)
 
 **Khối lượng xử lý** gồm 795 trang OCR và 772 trang đầu vào dóng hàng. Nhóm dùng PyMuPDF để kết xuất PNG 300 DPI, OpenCV/Pillow để tiền xử lý và PaddleOCR phồn thể (`chinese_cht`) cùng VietOCR (`vgg_transformer`) cho OCR đã lưu. Python làm sạch, dóng hàng và xuất Excel OpenXML.
 
-## 2. Thống kê và tự kiểm tra
+## Thống kê và tự kiểm tra
 
 | Chỉ số | Số lượng |
 | --- | ---: |
@@ -22,15 +22,38 @@ PDF scan 965 trang. Phạm vi bao ngoài là trang sách 19–863 (PDF 17–861)
 
 [TSV](04_dong_hang/VPO_03_parallel.tsv) và sheet `DONG_HANG` của [Excel](04_dong_hang/VPO_03_parallel.xlsx) khớp từng ô. Sheet `THONG_KE` ghi số liệu tổng hợp. Hai tệp văn bản sạch dùng UTF-8 NFC và khớp từng dòng với TSV. `viet.txt` lấy dịch nghĩa trước, sau đó đến dịch thơ và dịch âm. [Báo cáo QA](04_dong_hang/qa_report.json) ghi 0 dòng thiếu vế, 0 lỗi định dạng và 0 cờ sót ký hiệu chú thích. Cờ độ dài và lệch số đếm giúp chọn dòng đối soát. Tỷ lệ sai ngữ nghĩa cần được đánh giá trên mẫu đối chiếu với bản in.
 
-## 3. Phương pháp theo mục 9 của hướng dẫn
+## Quy trình dóng hàng
 
-1. **Lý do chọn.** Kết hợp dóng theo bố cục hai cột, phân đoạn tác phẩm xuyên trang và hiệu đính theo scan vì cuốn này có cả thơ, phú và văn xuôi.
-2. **Đầu vào và đầu ra.** Ảnh PDF và JSON OCR theo trang là đầu vào. Dóng thơ theo thứ tự và ngữ âm. Dóng văn xuôi theo từng tác phẩm bằng quy hoạch động có xét độ dài, neo từ và số đếm. Áp dụng các bản hiệu đính theo số bài in và khoảng trang PDF. Đầu ra là bảng bốn cột Hán, Dịch âm, Dịch nghĩa, Dịch thơ và hai tệp văn bản sạch.
-3. **Cách kiểm chứng.** So từng ô của TSV với Excel, so văn bản sạch theo dòng và kiểm tra cờ trong báo cáo QA. Dùng ảnh scan để đối chiếu các trường hợp nghi lệch.
-4. **Rủi ro và phương án dự phòng.** OCR có thể bỏ sót thơ ở bố cục hai cột hoặc trộn ghi chú với câu dịch. Nhóm hiệu đính 104 dòng của 11 bài từ ảnh nguồn, tăng ròng 54 dòng nội dung. Đối chiếu thêm những dòng OCR còn nghi vấn bằng ảnh và dữ liệu tọa độ. Đánh dấu chữ Hán không đọc được bằng `[MASK]`.
-5. **Khả năng tái lập.** Từ thư mục gốc, giữ OCR đã lưu trong `02_ocr_tho` và cấu hình trong `config`. Cài `requirements.txt` nếu cần, rồi chạy hai lệnh sau. Chạy lại OCR từ ảnh cần các mô hình OCR như mô tả ở [README gốc](../README.md).
+Quy trình phân đoạn từng tác phẩm và xử lý riêng từng kiểu bố cục. Thơ được ghép theo thứ tự dòng và tín hiệu âm đọc. Với văn xuôi, quy hoạch động cân nhắc độ dài, điểm neo từ vựng và số đếm. Nhóm hiệu đính 104 dòng của 11 bài theo bản in, tăng ròng 54 dòng nội dung. Các [bản hiệu đính theo số bài in và trang PDF](../config/vpo03_reviewed_works.json) được áp dụng lại khi chạy pipeline. Giữ ô trống khi bản in thiếu vế và dùng `[MASK]` cho chữ Hán không đọc được.
 
-Các bản hiệu đính theo bài được lưu trong [cấu hình VPO_03](../config/vpo03_reviewed_works.json). Cần giữ cả tệp hiệu đính và bản dịch nghĩa bổ sung khi tái lập.
+## Cấu trúc thư mục
+
+```text
+CV04_VPO_03/
+├── 01_nguon/
+│   ├── *.png
+│   └── bai_03_thien_tong_chi_nam_tu_dich_nghia.txt
+├── 02_ocr_tho/
+│   ├── han/
+│   ├── viet/
+│   ├── ocr_results.jsonl
+│   └── ocr_run_summary.json
+├── 03_text_sach/
+│   ├── han.txt
+│   └── viet.txt
+├── 04_dong_hang/
+│   ├── VPO_03_parallel.tsv
+│   ├── VPO_03_parallel.xlsx
+│   ├── qa_report.json
+│   └── word_coverage_report.json
+└── README.md
+```
+
+Ảnh PNG được đặt theo số trang PDF. Hai thư mục `han/` và `viet/` trong `02_ocr_tho/` chứa JSON OCR theo trang.
+
+## Chạy lại từ OCR đã lưu
+
+Chạy từ thư mục gốc của dự án sau khi cài các phụ thuộc trong `requirements.txt`. Dùng dữ liệu OCR đã lưu và thư mục `config/`. Giữ cả bản dịch nghĩa bổ sung và bản hiệu đính đã lưu. Xem [README gốc](../README.md) để biết cách chuẩn bị nguồn và chạy OCR từ ảnh.
 
 ```powershell
 python -X utf8 main.py align --book VPO_03
