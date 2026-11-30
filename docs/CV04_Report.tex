@@ -52,14 +52,14 @@ VPO\_03 & \textit{Thơ văn Lý--Trần}, Tập II, Quyển Thượng, Nguyễn 
 
 Ba PDF gốc có 1.996 trang. Nhóm loại bìa, mục lục, chú thích, phần chuyên khảo hoặc phụ lục chỉ có một vế, và các bài chữ Nôm ngoài phạm vi Hán--Việt. Ở VPO\_02, bốn bài từ của Phạm Thái tại PDF 378--380 chỉ có phiên âm Quốc ngữ. Ở VPO\_03, bản dịch nghĩa \textit{Thiền tông chỉ nam tự} do chị Lưu Như cung cấp được dùng để bù phần dịch ở trang PDF 25 bị trắng. Các ký hiệu khuyết trong phần nguyên văn xử lý được chuẩn hóa thành \texttt{[MASK]}.
 
-Nhóm dùng PyMuPDF để tách ảnh, Pillow/OpenCV để tiền xử lý và PaddleOCR phồn thể kết hợp VietOCR \texttt{vgg\_transformer} cho kết quả OCR đã lưu. Các bước làm sạch, phân đoạn, dóng hàng và xuất dữ liệu được viết bằng Python. Mã nguồn của bản nộp đi cùng ZIP.
+Nhóm dùng PyMuPDF để tách ảnh, Pillow/OpenCV để tiền xử lý và PaddleOCR phồn thể kết hợp VietOCR \texttt{vgg\_transformer} cho kết quả OCR đã lưu. Các bước làm sạch, phân đoạn, dóng hàng và xuất dữ liệu được viết bằng Python. Cấu hình lưu số trang và bản hiệu đính cho từng bài đã đối chiếu.
 
 \section{3. Quy trình thực hiện}
 \begin{enumerate}
   \item Giữ mã trang PDF và hộp tọa độ trong JSON OCR. Sắp xếp hộp theo bố cục từng cuốn, lọc đầu trang, chân trang, chú thích và vùng trùng.
   \item Phân đoạn theo bài và theo các khối phiên âm, dịch nghĩa, dịch thơ. Chuẩn hóa văn bản về Unicode NFC. Dùng Levenshtein và giao của tập chữ gần nét với tập chữ theo âm đọc làm tín hiệu rà OCR Hán, theo hướng dẫn dóng dịch âm của Lab.
   \item Dóng thơ theo thứ tự và tín hiệu ngữ âm. Dóng văn xuôi bằng quy hoạch động trong từng tác phẩm, có xét độ dài, điểm neo từ và số. Ghép 1--n, n--1 hoặc n--m khi bản dịch thay đổi ranh giới câu.
-  \item Ghi các hiệu đính đối chiếu scan theo trang trong \texttt{config/book\_manifest.json}. Xuất văn bản sạch, TSV và Excel từ cùng danh sách dòng. Thống kê riêng các dòng tiêu đề, thân bài và cờ QA.
+  \item Áp dụng bản hiệu đính theo trang và ranh giới tác phẩm trong cấu hình. Mỗi bài đã đối chiếu dùng số thứ tự in và khoảng trang PDF để truy vết. Xuất văn bản sạch, TSV và Excel từ cùng danh sách dòng.
 \end{enumerate}
 
 Nhóm phân công OCR theo trang: Phạm Chấn Khoa 398, Trần Trung Hiếu 397, Lê Gia Khánh 396 và Cái Hoàng Bảo Kin 393. Trần Trung Hiếu điều phối và đối soát nguồn, Lê Gia Khánh phụ trách tích hợp pipeline, Phạm Chấn Khoa và Cái Hoàng Bảo Kin tham gia OCR và hậu kiểm. Phân công theo trang chưa cung cấp số cặp nội dung hợp lệ theo từng người.
@@ -72,8 +72,8 @@ Nhóm phân công OCR theo trang: Phạm Chấn Khoa 398, Trần Trung Hiếu 39
 \midrule
 VPO\_01 & 375 & 1.259 & 25 & 1.234 & 39 (3.16\%) \\
 VPO\_02 & 414 & 2.170 & 175 & 1.995 & 66 (3.31\%) \\
-VPO\_03 & 795 & 5.008 & 281 & 4.727 & 345 (7.30\%) \\
-\textbf{Tổng} & \textbf{1.584} & \textbf{8.437} & \textbf{481} & \textbf{7.956} & \textbf{450 (5.66\%)} \\
+VPO\_03 & 795 & 5.065 & 284 & 4.781 & 329 (6.88\%) \\
+\textbf{Tổng} & \textbf{1.584} & \textbf{8.494} & \textbf{484} & \textbf{8.010} & \textbf{434 (5.42\%)} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -88,11 +88,11 @@ Mặc kệ cho sư vui đến sáng.
 \end{quote}
 
 \section{5. Đánh giá và thảo luận}
-Kiểm tra tự động xét thiếu vế, định dạng, dấu chú thích, tỷ lệ độ dài và dấu hiệu lệch số đếm. Tỷ lệ trong bảng là tỷ lệ dòng \textbf{thân bài} vướng ít nhất một cờ. Tỷ lệ này dùng để chọn dòng đối soát, còn tỷ lệ lỗi ngữ nghĩa theo hướng dẫn cần một mẫu đối chiếu với bản scan. TSV, Excel và văn bản sạch khớp từng dòng, và 9/9 ca kiểm thử chạy đạt. Hàm Levenshtein từ \href{https://github.com/VongHaiYen11/SN-QN-alignment}{mã nguồn Lab} ghép được 28/28 vị trí Hán--âm trong bốn câu của ví dụ trên, khi dùng từ điển của nhóm.
+Kiểm tra tự động xét thiếu vế, định dạng, dấu chú thích, tỷ lệ độ dài và dấu hiệu lệch số đếm. Tỷ lệ trong bảng là tỷ lệ dòng \textbf{thân bài} vướng ít nhất một cờ, dùng để chọn dòng cần đối soát. TSV, Excel và văn bản sạch khớp từng dòng, và 10/10 ca kiểm thử chạy đạt. Hàm Levenshtein của \href{https://github.com/VongHaiYen11/SN-QN-alignment}{Lab} ghép được 28/28 vị trí Hán--âm trong bốn câu bài \textit{Ký Thanh-phong am tăng Đức Sơn}, khi dùng từ điển của nhóm.
 
-Đối chiếu nguồn đã khôi phục câu cuối ở PDF 19 của VPO\_03, tách đúng tên bài \textit{Phiến minh} ở PDF 861 khỏi nhãn phụ lục và bỏ dòng ghi người dịch. Phần \textit{Tụng cổ} được chia lại theo 13 tiết dựa trên ranh giới riêng trong ba lớp văn bản. Tiết đầu được hiệu đính trực tiếp từ scan. Các ô khuyết in dạng hình vuông được chuyển thành \texttt{[MASK]}. Rủi ro còn lại tập trung ở chữ Hán scan mờ và các khối dài như \textit{Tụng cổ} ở VPO\_03, nơi mất hộp OCR hoặc sai ranh giới có thể kéo lệch nhiều câu.
+Ở VPO\_03, bố cục hai cột làm OCR bỏ sót câu Hán ngay cả khi phiên âm và bản dịch còn rõ. Nhóm đối chiếu cả bốn cột trên scan của 11 bài và xuất 104 dòng theo câu in, tăng ròng 54 dòng nội dung. Hai bài \textit{Đốn tỉnh} và \textit{Thoái cư} được tách riêng. Hai bản dịch thơ của \textit{Hạ cảnh} nằm trong cùng ô tương ứng với từng câu Hán. Các chỗ chữ khuyết in dạng hình vuông được chuyển thành \texttt{[MASK]}. Chữ scan mờ và các khối dài vẫn cần đối soát ngữ nghĩa trên mẫu độc lập.
 
 \section{6. Kết luận và hướng phát triển}
-Bản bàn giao có \textbf{8.437 dòng khi tính cả 481 tiêu đề} và \textbf{7.956 dòng khi chỉ tính nội dung}. Theo cách đếm gồm tiêu đề, tổng số dòng vượt mốc 8.000. Số liệu theo thành viên hiện mới xác nhận được ở cấp trang OCR.
-Bước tiếp theo là đối soát các khối còn thiếu theo mốc trang và tiêu đề, bổ sung các cặp có nguồn kiểm chứng, sau đó kiểm tra một mẫu ngữ nghĩa độc lập theo từng cuốn. Mã nguồn và cấu hình trong ZIP cho phép chạy lại bước dóng hàng từ các tệp OCR đã bàn giao bằng \texttt{python main.py align --book ALL}.
+Bản bàn giao có \textbf{8.010 dòng nội dung}, tăng 54 dòng sau hiệu đính và vượt mốc 8.000 khi loại tiêu đề. Tính cả 484 tiêu đề, dữ liệu có \textbf{8.494 dòng}. Khối lượng từng thành viên được ghi theo trang OCR. Chỉ tiêu số cặp theo người vẫn cần đối soát riêng.
+Bước tiếp theo là đối soát các khối còn thiếu theo mốc trang và tiêu đề, bổ sung các cặp có nguồn kiểm chứng và lấy mẫu đánh giá ngữ nghĩa theo từng cuốn. Mã nguồn và cấu hình cho phép chạy lại bước dóng hàng từ OCR đã lưu bằng \texttt{python main.py align --book ALL}.
 \end{document}

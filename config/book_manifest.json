@@ -231,6 +231,7 @@
       "supplemental_files": {
         "work_03_dich_nghia": "CV04_VPO_03/01_nguon/bai_03_thien_tong_chi_nam_tu_dich_nghia.txt"
       },
+      "reviewed_works_file": "vpo03_reviewed_works.json",
       "reviewed_pages": {
         "19": {
           "alignment": {

@@ -16,6 +16,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
@@ -26,7 +27,7 @@ from src.aligner import (
     align_phien_am_to_han_chunks,
     align_work_sentences,
 )
-from src.corpus_pipeline import run_corpus_from_ocr
+from src.corpus_pipeline import _align_sequential_book_from_ocr, run_corpus_from_ocr
 from src.exporter_and_qa import (
     export_tsv,
     export_xlsx_zero_dep,
@@ -47,10 +48,32 @@ from src.phonetic_verifier import (
 )
 from src.pipeline_runner import run_pipeline
 from src.text_cleaner import clean_han_text, clean_viet_text
-from src.work_segmenter import segment_book_works
+from src.work_segmenter import WorkRecord, segment_book_works
 
 
 class TestCV04PipelineSuite(unittest.TestCase):
+    def test_reviewed_poems_replace_merged_ocr_and_keep_separate_titles(self) -> None:
+        path = ROOT_DIR / "config" / "vpo03_reviewed_works.json"
+        reviewed = json.loads(path.read_text(encoding="utf-8"))
+        pages = [{"page_num": page} for page in (267, 268, 269)]
+        work = WorkRecord(95, "TVLT2", dn_title="CHỢT TỈNH", source_pages=[267, 268, 269])
+        stats = {}
+
+        with patch("src.corpus_pipeline.segment_book_works", return_value=[work]):
+            rows, _ = _align_sequential_book_from_ocr(
+                "VPO_03", pages, ROOT_DIR, stats, reviewed_works=reviewed
+            )
+        self.assertEqual(stats["title_indices"], [0, 9])
+        self.assertEqual([rows[i][1] for i in stats["title_indices"]], ["ĐỐN TỈNH", "THOÁI CƯ"])
+        self.assertEqual(len(rows) - len(stats["title_indices"]), 16)
+        self.assertTrue(all(len(row) == 4 and all(row) for i, row in enumerate(rows) if i not in (0, 9)))
+
+        with patch("src.corpus_pipeline.segment_book_works", return_value=[]):
+            with self.assertRaisesRegex(ValueError, "does not match the current OCR boundaries"):
+                _align_sequential_book_from_ocr(
+                    "VPO_03", pages, ROOT_DIR, reviewed_works=reviewed
+                )
+
     def test_mask_token_preservation_and_counting(self) -> None:
         raw_han = "霸橋[MASK]詩，山明[MASK]秀。"
         cleaned = clean_han_text(raw_han)

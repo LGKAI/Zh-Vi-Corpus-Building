@@ -1232,6 +1232,8 @@ def _align_sequential_book_from_ocr(
     pages: List[Dict[str, Any]],
     workspace_root: Path,
     stats_out: Optional[Dict[str, Any]] = None,
+    *,
+    reviewed_works: Sequence[Dict[str, Any]] = (),
 ) -> Tuple[List[Tuple[str, ...]], List[Dict[str, Any]]]:
     """Align TVLT2 / TLTVN works into 4-column rows with dedicated work/sub-poem title rows."""
     seg_key = {"VPO_01": "HVTT", "VPO_02": "TLTVN", "VPO_03": "TVLT2"}.get(book_key, book_key)
@@ -1240,8 +1242,27 @@ def _align_sequential_book_from_ocr(
     all_pairs: List[Tuple[str, ...]] = []
     phonetic_checks: List[Dict[str, Any]] = []
     title_indices: List[int] = []
+    reviewed_by_source = {}
+    for entry in reviewed_works:
+        first, last = entry["ocr_start_page"], entry["ocr_end_page"]
+        if all(page in pages_by_num for page in range(first, last + 1)):
+            key = (first, last, entry["ocr_han_title"])
+            if key in reviewed_by_source:
+                raise ValueError(f"Duplicate reviewed work source: {key}")
+            reviewed_by_source[key] = entry
 
     for work in works:
+        if work.source_pages:
+            key = (work.source_pages[0], work.source_pages[-1], work.han_title)
+            review = reviewed_by_source.get(key)
+            if review and work.dn_title == review.get("ocr_dn_title", work.dn_title):
+                for verified in review["works"]:
+                    title_indices.append(len(all_pairs))
+                    all_pairs.append(tuple(verified["title"]))
+                    all_pairs.extend(tuple(row) for row in verified["body"])
+                del reviewed_by_source[key]
+                continue
+
         if len(work.source_pages) == 1:
             reviewed_alignment = pages_by_num[work.source_pages[0]].get("reviewed_alignment")
             if reviewed_alignment and work.han_title == reviewed_alignment["ocr_title"]:
@@ -1414,6 +1435,9 @@ def _align_sequential_book_from_ocr(
         else:
             all_pairs.extend(_align_verse_unit(han_lines, pa_lines, dn_lines, dt_lines, phonetic_checks))
 
+    if reviewed_by_source:
+        raise ValueError(f"Reviewed work does not match the current OCR boundaries: {list(reviewed_by_source)}")
+
     # Fallback for mock or partial page slices where work boundaries were absent
     if not all_pairs and pages:
         for page in pages:
@@ -1557,6 +1581,7 @@ def run_corpus_from_ocr(
     pilot_only: bool = False,
 ) -> Dict[str, Any]:
     """Run complete alignment, QA, and export reading strictly from `02_ocr_tho` JSON outputs."""
+    manifest_path = manifest_path or DEFAULT_MANIFEST_PATH
     manifest = load_book_manifest(manifest_path)
     books_cfg = manifest.get("books", {})
     ocr_base = ocr_root or workspace_root
@@ -1614,11 +1639,17 @@ def run_corpus_from_ocr(
         if book_key in ("HVTT", "VPO_01"):
             pairs, phonetic_checks = _align_hvtt_from_ocr(pages, stats_out=align_stats)
         else:
+            reviewed_file = cfg.get("reviewed_works_file")
+            reviewed_works = (
+                json.loads((manifest_path.parent / reviewed_file).read_text(encoding="utf-8"))
+                if reviewed_file else ()
+            )
             pairs, phonetic_checks = _align_sequential_book_from_ocr(
                 book_key=book_key,
                 pages=pages,
                 workspace_root=workspace_root,
                 stats_out=align_stats,
+                reviewed_works=reviewed_works,
             )
 
         book_summary = _write_book_deliverables(

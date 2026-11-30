@@ -29,4 +29,4 @@ Báo cáo rà soát cuốn *Thể loại từ Việt Nam thời trung đại* (`
 
 ## 3. Trạng thái bàn giao
 
-Ba bộ có **8.437 dòng gồm tiêu đề** và **7.956 dòng nội dung**. Bảng thống kê theo cuốn nằm trong [README](../README.md) và sheet THONG_KE của từng tệp Excel.
+Ba bộ có **8.494 dòng gồm tiêu đề** và **8.010 dòng nội dung**. Bảng thống kê theo cuốn nằm trong [README](../README.md) và sheet THONG_KE của từng tệp Excel.

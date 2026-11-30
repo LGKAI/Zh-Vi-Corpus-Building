@@ -1,9 +1,9 @@
 {
-  "total_pairs": 5008,
-  "avg_confidence": 0.4887,
-  "avg_han_coverage_pct": 44.72,
-  "avg_viet_coverage_pct": 17.15,
+  "total_pairs": 5065,
+  "avg_confidence": 0.492,
+  "avg_han_coverage_pct": 45.13,
+  "avg_viet_coverage_pct": 17.28,
   "high_confidence_pairs": 45,
-  "medium_confidence_pairs": 436,
-  "low_confidence_pairs": 4527
+  "medium_confidence_pairs": 456,
+  "low_confidence_pairs": 4564
 }

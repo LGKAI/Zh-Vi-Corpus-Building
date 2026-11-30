@@ -11,7 +11,8 @@
 
 ## 2. Thống kê dữ liệu bàn giao
 
-- **5.008 dòng gồm tiêu đề**, trong đó có **281 tiêu đề** và **4.727 dòng nội dung**.
-- QA tự động gắn cờ **345/4.727** dòng nội dung (**7.30%**). Các cờ độ dài và số đếm dùng để chọn mẫu rà soát.
+- **5.065 dòng gồm tiêu đề**, trong đó có **284 tiêu đề** và **4.781 dòng nội dung**.
+- QA tự động gắn cờ **329/4.781** dòng nội dung (**6.88%**). Các cờ độ dài và số đếm dùng để chọn mẫu rà soát.
 - TSV, XLSX và hai tệp văn bản sạch khớp theo dòng.
 - Đối chiếu trực tiếp các trang PDF 19, 325–345, 629 và 861 để phục hồi câu thiếu, sửa ranh giới 13 tiết *Tụng cổ* và tách ghi chú biên tập. Nội dung các tiết còn thu từ OCR cần được hậu kiểm tiếp.
+- Hiệu đính 11 bài thơ theo bản in, gồm 104 dòng bốn cột, tăng ròng 54 dòng nội dung. [Số bài, trang PDF và bản hiệu đính](../config/vpo03_reviewed_works.json).

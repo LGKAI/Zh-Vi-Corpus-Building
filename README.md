@@ -17,8 +17,8 @@ Ba bộ PDF scan có 1.584 trang OCR. Bản nộp giữ bốn cột **Hán – D
 | :-- | --: | --: | --: | --: | --: | --: |
 | [CV04_VPO_01](CV04_VPO_01/README.md) | 375 | 375 | 1.259 | 25 | 1.234 | 39/1.234 |
 | [CV04_VPO_02](CV04_VPO_02/README.md) | 414 | 408 | 2.170 | 175 | 1.995 | 66/1.995 |
-| [CV04_VPO_03](CV04_VPO_03/README.md) | 795 | 772 | 5.008 | 281 | 4.727 | 345/4.727 |
-| **Tổng** | **1.584** | **1.555** | **8.437** | **481** | **7.956** | **450/7.956 (5.66%)** |
+| [CV04_VPO_03](CV04_VPO_03/README.md) | 795 | 772 | 5.065 | 284 | 4.781 | 329/4.781 |
+| **Tổng** | **1.584** | **1.555** | **8.494** | **484** | **8.010** | **434/8.010 (5.42%)** |
 
 > **Phân công đóng góp**: Khoa `398` trang (`origin/khoa`), Hiếu `397` trang (`origin/hieu`), Khánh `396` trang (`khanh`), Kin `393` trang (`kin`). Chi tiết tại [`docs/3_PHAN_CONG_4_NGUOI.md`](docs/3_PHAN_CONG_4_NGUOI.md).
 
@@ -44,7 +44,7 @@ Ba bộ PDF scan có 1.584 trang OCR. Bản nộp giữ bốn cột **Hán – D
 ├── web_app/app.py                    # Streamlit CAT Workbench (xem tiến độ, sửa/ghép/xóa, đối soát ảnh)
 ├── docs/                             # 1_KIEM_KE_NGUON.md, 2_THONG_KE_BO_SUNG.md, 3_PHAN_CONG_4_NGUOI.md,
 │                                     # Hướng dẫn dóng hàng Hán-Việt.pdf, Hướng dẫn dóng hàng dịch âm.docx, reference/
-└── tests/test_suite.py               # 9 unit & integration tests
+└── tests/test_suite.py               # 10 unit & integration tests
 ```
 
 ---
@@ -68,7 +68,7 @@ Ba bộ PDF scan có 1.584 trang OCR. Bản nộp giữ bốn cột **Hán – D
 python main.py extract --member khanh --dpi 300   # Trích xuất ảnh 300 DPI theo thành viên (khoa/hieu/khanh/kin)
 python main.py align --book ALL                   # Dóng hàng 4 cột từ toàn bộ JSON trong 02_ocr_tho/
 python main.py validate                           # Kiểm định QA & đối chiếu TSV == XLSX trên CV04_VPO_01..03
-python -m unittest discover -s tests -v           # Chạy 9 bài test tự động (cô lập trong thư mục tạm)
+python -m unittest discover -s tests -v           # Chạy 10 bài test tự động (cô lập trong thư mục tạm)
 python main.py web                                # Mở giao diện Streamlit CAT Workbench
 ```
 
@@ -108,7 +108,7 @@ CV04_VPO_0x/
 
 ### 5.4. Chỉ tiêu & quy tắc đóng gói
 
-- **Số lượng**: Mục tiêu 8.000 cặp toàn nhóm và 2.000 cặp mỗi người. Bản nộp có **8.437 dòng gồm tiêu đề** và **7.956 dòng nội dung**. Bảng phân công ghi số trang, chưa ghi số cặp theo người.
+- **Số lượng**: Mục tiêu 8.000 cặp toàn nhóm và 2.000 cặp mỗi người. Bản nộp có **8.494 dòng gồm tiêu đề** và **8.010 dòng nội dung**. Bảng phân công ghi số trang, chưa ghi số cặp theo người.
 - **Chất lượng**: Ngưỡng lỗi theo hướng dẫn là 30% trên mẫu đối soát. Cờ QA tự động và số dòng tiêu đề được báo trong sheet THONG_KE và qa_report.json.
 - **Không chứa**: mật khẩu, token/API key (`kaggle.json`, `.env`), thư mục tạm (`.venv/`, `staging/`, `__pycache__/`).
 - **Không đặt tên** kiểu `final`, `final2`, `final_new`.
